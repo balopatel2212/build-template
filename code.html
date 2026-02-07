@@ -72,7 +72,7 @@
         }
         @layer components {
             .btn {
-                @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200;
+                @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900;
             }
             .btn-primary {
                 @apply bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-deep;
@@ -109,8 +109,9 @@
         class="border-b border-border-light dark:border-border-dark bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-8">
-                <button class="lg:hidden text-slate-500 hover:text-primary transition-colors"
-                    onclick="toggleMobileMenu()">
+                <button id="mobile-menu-button"
+                    class="lg:hidden text-slate-500 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+                    onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu-overlay">
                     <span class="material-symbols-outlined">menu</span>
                 </button>
                 <div class="flex items-center space-x-2">
@@ -123,12 +124,16 @@
                 </div>
             </div>
             <div class="flex items-center space-x-4">
-                <button class="btn-ghost icon-btn" aria-label="Cart">
+                <button
+                    class="btn-ghost icon-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+                    aria-label="Cart">
                     <span class="material-symbols-outlined">shopping_cart</span>
                 </button>
-                <button class="btn btn-outline mobile-menu-hidden">Sign
+                <button
+                    class="btn btn-outline mobile-menu-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">Sign
                     In</button>
-                <button class="btn btn-primary mobile-menu-hidden">Become
+                <button
+                    class="btn btn-primary mobile-menu-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">Become
                     an Author</button>
             </div>
         </div>
@@ -136,33 +141,38 @@
             <div class="max-w-7xl mx-auto px-4">
                 <nav class="flex items-center space-x-8 h-12 text-sm font-semibold text-slate-600 dark:text-slate-300">
                     <div class="h-full flex items-center nav-item relative">
-                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1" href="#">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
                             <span>Web Themes</span>
                         </a>
                     </div>
                     <div class="h-full flex items-center nav-item relative border-b-2 border-primary">
-                        <a class="text-primary hover:text-primary transition-colors h-full flex items-center space-x-1"
+                        <a class="text-primary hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
                             href="#">
                             <span>Code</span>
                         </a>
                     </div>
                     <div class="h-full flex items-center nav-item relative">
-                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1" href="#">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
                             <span>Video</span>
                         </a>
                     </div>
                     <div class="h-full flex items-center nav-item relative">
-                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1" href="#">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
                             <span>Audio</span>
                         </a>
                     </div>
                     <div class="h-full flex items-center nav-item relative">
-                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1" href="#">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
                             <span>Graphics</span>
                         </a>
                     </div>
                     <div class="h-full flex items-center nav-item relative">
-                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1" href="#">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
                             <span>Photos</span>
                         </a>
                     </div>
@@ -171,44 +181,51 @@
         </div>
         <div
             class="bg-slate-50/80 dark:bg-slate-900/50 border-t border-border-light dark:border-border-dark mobile-menu-hidden">
-            <div class="max-w-7xl mx-auto px-4 overflow-visible no-scrollbar">
+            <div class="max-w-7xl mx-auto px-4 overflow-x-auto no-scrollbar">
                 <div
-                    class="flex items-center space-x-6 h-10 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                    <a class="hover:text-primary border-b-2 border-primary text-primary h-full flex items-center"
+                    class="flex items-center space-x-6 h-10 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300 whitespace-nowrap">
+                    <a class="hover:text-primary border-b-2 border-primary text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded-none"
                         href="#">WordPress</a>
-                    <a class="hover:text-primary h-full flex items-center" href="#">Elementor</a>
-                    <a class="hover:text-primary h-full flex items-center" href="#">Shopify</a>
-                    <a class="hover:text-primary h-full flex items-center" href="#">HTML</a>
-                    <a class="hover:text-primary h-full flex items-center" href="#">Marketing</a>
-                    <a class="hover:text-primary h-full flex items-center" href="#">UI Templates</a>
-                    <a class="hover:text-primary h-full flex items-center" href="#">Plugins</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Elementor</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Shopify</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">HTML</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Marketing</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">UI Templates</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Plugins</a>
                     <div class="h-full flex items-center relative dropdown-trigger">
-                        <a class="hover:text-primary h-full flex items-center cursor-pointer" href="#">More</a>
+                        <a class="hover:text-primary h-full flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">More</a>
                         <div
                             class="dropdown-menu absolute top-full left-0 w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl rounded-b-lg py-2 z-50">
-                            <a class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                            <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                 href="#">Email Templates</a>
                             <div class="relative nested-dropdown-trigger">
-                                <a class="flex items-center justify-between px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                                <a class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                     href="#">
                                     <span>Fonts</span>
                                     <span class="material-symbols-outlined text-sm">chevron_right</span>
                                 </a>
                                 <div
                                     class="nested-dropdown-menu absolute top-0 left-full w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl rounded-lg py-2 z-[60]">
-                                    <a class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                         href="#">Serif</a>
-                                    <a class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                         href="#">Sans Serif</a>
-                                    <a class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                         href="#">Display</a>
-                                    <a class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                         href="#">Monospace</a>
                                 </div>
                             </div>
-                            <a class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                            <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                 href="#">3D Assets</a>
-                            <a class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+                            <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                                 href="#">Mobile Apps</a>
                         </div>
                     </div>
@@ -257,7 +274,7 @@
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG2O5c5EApfAw5iWH6x1M_rZbdWzhbrDPPj4yfPFCmObpV_45OpaDoHZJ7JYOgxGe-f_elo7qZpjBLsHMFpgjxSsqCzKFN3K9b08FyCQc2aDd0Slw2JaPpTZF4U6329Dnmum4hVQoSPJ9CD6j4Fj9PSX7T8loU7JG-IOgomjweLclpXq7iyNOY2wcOhFripkYDIkBDKPFUBC1qrrTRO_Xs82qEtAiCfDqPD5B8KhrLZ_JwO7r_F5M6GhrqsvL-j9JyZ36H5mvOmn5E" />
                 </div> -->
             </div>
-            <div class="relative">
+            <div class="relative mt-10 lg:mt-0">
                 <div class="relative grid grid-cols-2 gap-4">
                     <div class="space-y-4 pt-12">
                         <img alt="UI Dashboard"
@@ -774,7 +791,7 @@
                 <div class="overflow-hidden">
                     <div id="weekly-track" class="flex gap-8 transition-transform duration-500 ease-out">
                         <div class="weekly-slide w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.333px)] flex-shrink-0">
-                            <div class="group bg-white dark:bg-white/5 backdrop-blur-md rounded-[32px] border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                            <div class="group bg-card-light dark:bg-card-dark/80 backdrop-blur-md rounded-[32px] border border-border-light dark:border-border-dark overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
                                 <div class="relative overflow-hidden aspect-[1.4/1] p-4">
                                     <img alt="Best Seller" class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9g1FkeDN1uJcqHmiWNRrr0aV70w5pv_ErIH-SNgPn75swIMNxczITyigXEVAUsk55oxJRl3l6PD5M-J_981LtpLF7BY2kes3EnKMm7Dlew7sY2GPEPRSs-6ZFcGeKtTOwqzHKVma3zELBq2Cu-WfPRkRLuwgM4T5EOBy8M7xZ17F3L9X6UE400t-7Aurm76z9-aaADv_cDE6v4wMN4STy_Tu1cjqvGIpyRl38vW1axZw4jzsQhiWIsN5811wQNvuVWIB1EWCGR-Gx" />
@@ -821,7 +838,7 @@
                             </div>
                         </div>
                         <div class="weekly-slide w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.333px)] flex-shrink-0">
-                            <div class="group bg-white dark:bg-white/5 backdrop-blur-md rounded-[32px] border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                            <div class="group bg-card-light dark:bg-card-dark/80 backdrop-blur-md rounded-[32px] border border-border-light dark:border-border-dark overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
                                 <div class="relative overflow-hidden aspect-[1.4/1] p-4">
                                     <img alt="Best Seller" class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHacdDZScLXAey-V8MeLcafZe-2Wv4aqthyXJPWz6M0CFistIN4XSfN8ngTiqLq9C3Ulenh2XGtByF7KBf2CoLIYQG4R3rT0LYsvcjoRhZJS_s95v0AHbusYGzF98HkeObMWZ3_dwOptRwYh-Ue2BFExufwpR1U00LSCF1YMB_6X0gYOKMSZJUwJdyzbMb2cK1wnDsPgmNwy_7zhDdNsyMA1u_l1gFU1n_bN3cKw0hrfkKCkehyatgiuVX6GDN_VONseKdR-93v8RB" />
@@ -868,7 +885,7 @@
                             </div>
                         </div>
                         <div class="weekly-slide w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.333px)] flex-shrink-0">
-                            <div class="group bg-white dark:bg-white/5 backdrop-blur-md rounded-[32px] border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                            <div class="group bg-card-light dark:bg-card-dark/80 backdrop-blur-md rounded-[32px] border border-border-light dark:border-border-dark overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
                                 <div class="relative overflow-hidden aspect-[1.4/1] p-4">
                                     <img alt="Best Seller" class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq7lXpSXdY8Bh5FS3kxxqhIdzPqYzhbLnAW9VVuqRiq_TuqJ4iwkxP4Uni7LAvBqxE_hiV4tsBgzGk1SE47fT27iDh8nek-OUoI170lT4eP40J8Cilrqq1JuSwv0ziPsv-4dGV3DQjF_r7M5S0Jj6ghok-HJOWHsONmxzZOAYpQufR21Y-kpkvi6tHjI3qM8XtJcTXAVSxLYwJc8b16rX2nwrRP0wwmA7UFBz74n0ui-ycGUt4_ydjpZs1xGwj6QAxlko3oktSNOyS" />
@@ -915,7 +932,7 @@
                             </div>
                         </div>
                         <div class="weekly-slide w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.333px)] flex-shrink-0">
-                            <div class="group bg-white dark:bg-white/5 backdrop-blur-md rounded-[32px] border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                            <div class="group bg-card-light dark:bg-card-dark/80 backdrop-blur-md rounded-[32px] border border-border-light dark:border-border-dark overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
                                 <div class="relative overflow-hidden aspect-[1.4/1] p-4">
                                     <img alt="Best Seller" class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmeKhg4xz37l22QhiQYJkdlB9JyEsxhTMkPCXtMJSjyVTJkvVUnQX_1U4IMK5CyynnVYPO-QuOpxGSsvSkcQ3z6mLm9AS-0KmSCTiMUf6N95vTfZ-BwO0hSYy2IYJHotgzmjrSszjNgsZmt_y_IJBjAEg0TfcpOOpJkDga8aoACltkP8-tFjmcqWY5s0jZG_mG7cYzkW8TNNWqJ6_BaJlkbB5LhY7UVfnKVj31ib9GTx_TVKuihyTqZ-lJmQ-sSQ8xPS7yxwYh0vBV" />
@@ -962,7 +979,7 @@
                             </div>
                         </div>
                         <div class="weekly-slide w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.333px)] flex-shrink-0">
-                            <div class="group bg-white dark:bg-white/5 backdrop-blur-md rounded-[32px] border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                            <div class="group bg-card-light dark:bg-card-dark/80 backdrop-blur-md rounded-[32px] border border-border-light dark:border-border-dark overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
                                 <div class="relative overflow-hidden aspect-[1.4/1] p-4">
                                     <img alt="Best Seller" class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPFR2eJ6ate8qgvxwBMf_er2Dqski9rMxTsx6r6j0QWkm2LZUfHobqCFkQNaDdgT3BpDZhdAo6R9ZnLvbCpshg21kkE72VFrn2LAsgDJ0Gc_9bxVXlq5VhIjzPJSwqE5i8oapCru6PndK_GdAtQGmgphgKMfsMRsRk-RIza7vQ0qZURT6wB3BfaALw7kb_A1XEq-XZBiqem01FD2kNFSYiFiekKR62-pCo-VJ64OW0UvaXhOed0rvI5tPZ0YzLq7KahWTlnFI99N4v" />
@@ -1009,7 +1026,7 @@
                             </div>
                         </div>
                         <div class="weekly-slide w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.333px)] flex-shrink-0">
-                            <div class="group bg-white dark:bg-white/5 backdrop-blur-md rounded-[32px] border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                            <div class="group bg-card-light dark:bg-card-dark/80 backdrop-blur-md rounded-[32px] border border-border-light dark:border-border-dark overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
                                 <div class="relative overflow-hidden aspect-[1.4/1] p-4">
                                     <img alt="Best Seller" class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEpNsNXcTmGePSa6qKEnNxW_w64A_LSBLr4Zk9sMvGehalv1Qa9txIYsb5lhBfiXjmlNRNsYoq2wml40DDY0wEpDiTKPg_Cdc7tdb7lusyNeER3A82fE5vg9dQzTV07fcF8sT3_j2qQLStJYoIoEYSHGPKb4npRtuWfnAFrbeTfkdmkrnmBDgnB1mec59HsFabZ1HrCiiKhlllq3xX1Jo28OesiEYthjjVz_otxcptNogDkbYMSU-PaNAfka-2pXyah2IvQJJyvJun" />
@@ -1170,7 +1187,7 @@
                             class="text-primary">Kart</span></span>
                 </div>
                 <button type="button"
-                    class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+                    class="text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
                     onclick="toggleMobileMenu()">
                     <span class="material-symbols-outlined text-2xl">close</span>
                 </button>
@@ -1191,21 +1208,21 @@
                             </button>
                             <div id="web-themes-submenu"
                                 class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
-                                <a href="#"
-                                    class="block py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base">WordPress</a>
-                                <a href="#"
-                                    class="block py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Elementor</a>
-                                <a href="#"
-                                    class="block py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Shopify</a>
-                                <a href="#"
-                                    class="block py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base">HTML</a>
-                                <a href="#"
-                                    class="block py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Marketing</a>
-                                <a href="#"
-                                    class="block py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base">UI
-                                    Templates</a>
-                                <a href="#"
-                                    class="block py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Plugins</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">WordPress</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Elementor</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Shopify</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">HTML</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Marketing</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">UI
+                            Templates</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Plugins</a>
 
                                 <!-- More (Nested Collapsible) -->
                                 <div class="relative">
@@ -1218,8 +1235,8 @@
                                     <div id="more-submenu"
                                         class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
                                         <a href="#"
-                                            class="block py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm">Email
-                                            Templates</a>
+                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Email
+                                    Templates</a>
 
                                         <!-- Fonts (Deeply Nested Collapsible) -->
                                         <div class="relative">
@@ -1232,22 +1249,22 @@
                                             <div id="fonts-submenu"
                                                 class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
                                                 <a href="#"
-                                                    class="block py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm">Serif</a>
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Serif</a>
                                                 <a href="#"
-                                                    class="block py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm">Sans
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Sans
                                                     Serif</a>
                                                 <a href="#"
-                                                    class="block py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm">Display</a>
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Display</a>
                                                 <a href="#"
-                                                    class="block py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm">Monospace</a>
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Monospace</a>
                                             </div>
                                         </div>
 
                                         <a href="#"
-                                            class="block py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm">3D
+                                            class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">3D
                                             Assets</a>
                                         <a href="#"
-                                            class="block py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm">Mobile
+                                            class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Mobile
                                             Apps</a>
                                     </div>
                                 </div>
@@ -1288,11 +1305,13 @@
 
                 <!-- Actions -->
                 <div class="pt-6 border-t border-border-light dark:border-border-dark space-y-4">
-                    <button class="btn btn-outline w-full !rounded-xl !py-3.5">
+                    <button
+                        class="btn btn-outline w-full !rounded-xl !py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">
                         <span class="material-symbols-outlined">login</span>
                         <span>Sign In</span>
                     </button>
-                    <button class="btn btn-primary w-full !rounded-xl !py-3.5">
+                    <button
+                        class="btn btn-primary w-full !rounded-xl !py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">
                         <span class="material-symbols-outlined">rocket_launch</span>
                         <span>Become an Author</span>
                     </button>
@@ -1306,6 +1325,7 @@
             const overlay = document.getElementById('mobile-menu-overlay');
             const backdrop = document.getElementById('mobile-menu-backdrop');
             const panel = document.getElementById('mobile-menu-panel');
+            const menuButton = document.getElementById('mobile-menu-button');
 
             if (overlay.classList.contains('hidden')) {
                 // Open
@@ -1315,6 +1335,7 @@
                     panel.classList.remove('translate-x-full');
                 }, 10);
                 document.body.style.overflow = 'hidden';
+                menuButton?.setAttribute('aria-expanded', 'true');
             } else {
                 // Close
                 backdrop.classList.add('opacity-0');
@@ -1323,6 +1344,7 @@
                     overlay.classList.add('hidden');
                     document.body.style.overflow = '';
                 }, 300);
+                menuButton?.setAttribute('aria-expanded', 'false');
             }
         }
 
@@ -1493,6 +1515,7 @@
 </body>
 
 </html>
+
 
 
 
