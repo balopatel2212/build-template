@@ -311,12 +311,12 @@
 <div class="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-[16/10] mb-6">
 <img alt="SaaS Dashboard Preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCJJUOoybev_swpHUYMbV5n4ndXGHzRUHdM2Q_bkr9GT6cmyoqHxruPMzglAcZuPLc1-SIq3bjAHaF1Fp6D--pfo45KYu1_a-VDHsu5rABcM_mkkfjRAQzhjJalrOgHeroSt3axYO4YJJq-CcTf8rYip0Xc6OYTLcVuGB8QyZ-A5HObXyZ2wsNfCgSMlOBG5BesJ0j0Yal_aQSAy7pD6GYrgddW0WOSXVM0ERjuf_EUMBj31NTV_76v94XJetWNIMLKBpsAYzKHcJN"/>
 </div>
-<div class="flex items-center justify-center gap-4 mb-10">
-<button class="btn btn-primary !px-10 !py-4 !rounded-full">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-10">
+<button class="btn btn-primary w-full sm:w-auto !rounded-full !px-6 !py-3 sm:!px-10 sm:!py-4">
                     Live Preview
                     <span class="material-symbols-outlined">visibility</span>
 </button>
-<button class="btn btn-outline !px-10 !py-4 !rounded-full">
+<button class="btn btn-outline w-full sm:w-auto !rounded-full !px-6 !py-3 sm:!px-10 sm:!py-4">
                     Screenshot
                 </button>
 </div>
@@ -353,12 +353,12 @@
 </ul>
 <h3 class="font-display font-bold text-2xl mt-12 mb-4">Layout Features</h3>
 <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 list-none p-0">
-<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">• One-Click demo import</li>
-<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">• Unlimited color style</li>
-<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">• 850+ google fonts</li>
-<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">• Powered by dpmarket</li>
-<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">• Hight resolution images</li>
-<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">• Easy to customize</li>
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">One-click demo import</li>
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">Unlimited color styles</li>
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">850+ Google Fonts</li>
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">Powered by dpmarket</li>
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">High-resolution images</li>
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">Easy to customize</li>
 </ul>
 <h3 class="font-display font-bold text-2xl mt-12 mb-4">Font Family</h3>
 <div class="flex gap-4">
@@ -460,12 +460,26 @@
         </div>
 </div>
 </div>
+<div id="tab-comments" class="hidden">
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <h3 class="text-2xl font-display font-bold mb-3">Comments</h3>
+        <p class="text-slate-600 dark:text-slate-400 mb-6">Be the first to leave a comment.</p>
+        <form class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Name" type="text"/>
+                <input class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Email" type="email"/>
+            </div>
+            <textarea class="w-full min-h-[140px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Write your comment"></textarea>
+            <button class="btn btn-primary" type="button">Post Comment</button>
+        </form>
+    </div>
+</div>
 </div>
 <div class="lg:col-span-1 space-y-6">
 <div class="bg-surface-light dark:bg-surface-dark p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
 <div class="flex justify-between items-start mb-6 gap-4">
-<div class="relative w-full max-w-[260px]">
-<button id="license-trigger" class="w-full inline-flex items-center gap-2 rounded-lg border-0 bg-white/70 dark:bg-slate-900/60 px-4 py-3 text-left font-semibold text-slate-900 dark:text-white shadow-none transition-colors" aria-expanded="false" type="button">
+<div class="relative w-full sm:max-w-[260px]">
+<button id="license-trigger" class="w-full inline-flex items-center gap-2 rounded-lg border-0 bg-white/70 dark:bg-slate-900/60 px-4 py-3 text-left font-semibold text-slate-900 dark:text-white shadow-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900" aria-expanded="false" type="button">
 <span id="license-label">Regular License</span>
 <span class="material-symbols-outlined text-slate-400">expand_more</span>
 </button>
@@ -1024,11 +1038,13 @@ Use, by you or one client, in a single end product which end users are not charg
             const select = document.getElementById('tab-select');
             const details = document.getElementById('tab-details');
             const reviews = document.getElementById('tab-reviews');
-            if (!details || !reviews) return;
+            const comments = document.getElementById('tab-comments');
+            if (!details || !reviews || !comments) return;
 
             const setTab = (tab) => {
                 details.classList.toggle('hidden', tab !== 'details');
                 reviews.classList.toggle('hidden', tab !== 'reviews');
+                comments.classList.toggle('hidden', tab !== 'comments');
                 buttons.forEach((btn) => {
                     const isActive = btn.dataset.tab === tab;
                     btn.classList.toggle('border-primary', isActive);
