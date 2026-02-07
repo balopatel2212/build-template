@@ -463,13 +463,48 @@
 </div>
 <div class="lg:col-span-1 space-y-6">
 <div class="bg-surface-light dark:bg-surface-dark p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-<div class="flex justify-between items-center mb-6">
-<div class="flex items-center gap-2 cursor-pointer group">
-<span class="font-bold text-slate-900 dark:text-white">Regular License</span>
-<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">expand_more</span>
+<div class="flex justify-between items-start mb-6 gap-4">
+<div class="relative w-full max-w-[260px]">
+<button id="license-trigger" class="w-full inline-flex items-center gap-2 rounded-lg border-0 bg-white/70 dark:bg-slate-900/60 px-4 py-3 text-left font-semibold text-slate-900 dark:text-white shadow-none transition-colors" aria-expanded="false" type="button">
+<span id="license-label">Regular License</span>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</button>
+<div id="license-panel" class="hidden absolute left-0 right-0 mt-3 z-20 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+<button class="license-option w-full text-left px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button" data-license="Regular License" data-price="$29" data-desc="Use, by you or one client, in a single end product which end users are not charged for.">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-semibold text-slate-900 dark:text-white">Regular License</span>
+<span class="license-badge inline-flex items-center rounded-full bg-emerald-100 text-emerald-700 px-2 py-0.5 text-[10px] font-bold">SELECTED</span>
 </div>
-<div class="text-3xl font-display font-extrabold text-slate-900 dark:text-white">$1580.00</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Use, by you or one client, in a single end product which end users are not charged for.</p>
 </div>
+<div class="text-lg font-extrabold text-slate-900 dark:text-white">$29</div>
+</div>
+</button>
+<div class="h-px bg-slate-100 dark:bg-slate-800"></div>
+<button class="license-option w-full text-left px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button" data-license="Extended License" data-price="$85" data-desc="Use, by you or one client, in a single end product which end users can be charged for.">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-semibold text-slate-900 dark:text-white">Extended License</span>
+<span class="license-badge hidden items-center rounded-full bg-emerald-100 text-emerald-700 px-2 py-0.5 text-[10px] font-bold">SELECTED</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Use, by you or one client, in a single end product which end users can be charged for.</p>
+</div>
+<div class="text-lg font-extrabold text-slate-900 dark:text-white">$85</div>
+</div>
+</button>
+<div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800">
+<a class="text-primary font-semibold text-sm hover:underline" href="#">View license details</a>
+</div>
+</div>
+</div>
+<div class="text-3xl font-display font-extrabold text-slate-900 dark:text-white" id="license-price">$29</div>
+</div>
+<p id="license-desc" class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+Use, by you or one client, in a single end product which end users are not charged for.
+</p>
 <ul class="space-y-3 mb-8 text-sm text-slate-600 dark:text-slate-400">
 <li class="flex items-start gap-3">
 <span class="material-symbols-outlined text-green-500 text-base mt-0.5">check_circle</span>
@@ -1008,6 +1043,60 @@
             buttons.forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
             if (select) select.addEventListener('change', () => setTab(select.value));
             setTab('details');
+        })();
+
+        (function initLicenseSelector() {
+            const trigger = document.getElementById('license-trigger');
+            const panel = document.getElementById('license-panel');
+            const label = document.getElementById('license-label');
+            const price = document.getElementById('license-price');
+            const desc = document.getElementById('license-desc');
+            const options = Array.from(document.querySelectorAll('.license-option'));
+            if (!trigger || !panel || !label || !price || !desc || options.length === 0) return;
+
+            const closePanel = () => {
+                panel.classList.add('hidden');
+                trigger.setAttribute('aria-expanded', 'false');
+            };
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                panel.classList.toggle('hidden');
+                trigger.setAttribute('aria-expanded', panel.classList.contains('hidden') ? 'false' : 'true');
+            });
+
+            options.forEach((option) => {
+                option.addEventListener('click', () => {
+                    const nextLabel = option.dataset.license || 'Regular License';
+                    const nextPrice = option.dataset.price || '$29';
+                    const nextDesc = option.dataset.desc || '';
+
+                    label.textContent = nextLabel;
+                    price.textContent = nextPrice;
+                    desc.textContent = nextDesc;
+
+                    options.forEach((opt) => {
+                        const badge = opt.querySelector('.license-badge');
+                        if (opt === option) {
+                            badge?.classList.remove('hidden');
+                        } else {
+                            badge?.classList.add('hidden');
+                        }
+                    });
+
+                    closePanel();
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!panel.contains(e.target) && !trigger.contains(e.target)) {
+                    closePanel();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closePanel();
+            });
         })();
     </script>
 
