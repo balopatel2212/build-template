@@ -61,6 +61,15 @@
         .nested-dropdown-menu {
             display: none;
         }
+        .no-native-arrow {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: none;
+        }
+        select.no-native-arrow::-ms-expand {
+            display: none;
+        }
         @media (max-width: 1024px) {
             .mobile-menu-hidden {
                 display: none;
@@ -252,10 +261,11 @@
 </div>
 </div>
 </div>
-<div class="border-b border-slate-200 dark:border-slate-800 mb-8 flex justify-between items-end">
-<div class="flex space-x-8">
-<button class="pb-4 px-1 border-b-2 border-primary text-primary font-bold text-sm">Product Details</button>
-<button class="pb-4 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium text-sm flex items-center gap-2">
+<div class="border-b border-slate-200 dark:border-slate-800 mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-3">
+<div class="flex items-center space-x-8 w-full md:w-auto">
+<div class="hidden md:flex space-x-8">
+<button class="tab-btn pb-4 px-1 border-b-2 border-primary text-primary font-bold text-sm" data-tab="details">Product Details</button>
+<button class="tab-btn pb-4 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium text-sm flex items-center gap-2" data-tab="reviews">
 <div class="flex text-yellow-400 text-xs">
 <span class="material-symbols-outlined text-sm">star</span>
 <span class="material-symbols-outlined text-sm">star</span>
@@ -265,16 +275,39 @@
 </div>
                 5.0 (180)
             </button>
-<button class="pb-4 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium text-sm">Comments (50)</button>
+<button class="tab-btn pb-4 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium text-sm" data-tab="comments">Comments (50)</button>
 </div>
-<div class="pb-4">
-<button class="icon-btn icon-btn-surface w-9 h-9" aria-label="Share">
+<div class="md:hidden w-full flex items-center gap-3 !ml-0">
+<div class="w-[50%] !ml-0 relative">
+<select id="tab-select" class="no-native-arrow w-full bg-transparent text-primary font-bold text-sm border-b-2 border-primary border-t-0 border-l-0 border-r-0 rounded-none pb-2 pr-6 pl-0 focus:outline-none focus:ring-0">
+<option value="details">Product Details</option>
+<option value="reviews">Reviews (180)</option>
+<option value="comments">Comments (50)</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 bottom-1 text-primary text-base pointer-events-none">expand_more</span>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<button class="icon-btn icon-btn-surface w-9 h-9 -mt-1" aria-label="Favorite">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-lg" style="font-variation-settings: 'FILL' 1">favorite</span>
+</button>
+<button class="icon-btn icon-btn-surface w-9 h-9 -mt-1" aria-label="Share">
+<span class="material-symbols-outlined text-lg">share</span>
+</button>
+</div>
+</div>
+</div>
+<div class="md:pb-4 self-end hidden md:flex items-center gap-2">
+<button class="icon-btn icon-btn-surface w-9 h-9" aria-label="Favorite">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-lg" style="font-variation-settings: 'FILL' 1">favorite</span>
+</button>
+<button class="icon-btn icon-btn-surface w-9 h-9 -mt-1" aria-label="Share">
 <span class="material-symbols-outlined text-lg">share</span>
 </button>
 </div>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
 <div class="lg:col-span-2">
+<div id="tab-details">
 <div class="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-[16/10] mb-6">
 <img alt="SaaS Dashboard Preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCJJUOoybev_swpHUYMbV5n4ndXGHzRUHdM2Q_bkr9GT6cmyoqHxruPMzglAcZuPLc1-SIq3bjAHaF1Fp6D--pfo45KYu1_a-VDHsu5rABcM_mkkfjRAQzhjJalrOgHeroSt3axYO4YJJq-CcTf8rYip0Xc6OYTLcVuGB8QyZ-A5HObXyZ2wsNfCgSMlOBG5BesJ0j0Yal_aQSAy7pD6GYrgddW0WOSXVM0ERjuf_EUMBj31NTV_76v94XJetWNIMLKBpsAYzKHcJN"/>
 </div>
@@ -358,6 +391,73 @@
 <div class="hidden lg:block aspect-video bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden cursor-pointer hover:ring-2 ring-primary transition-all">
 <img alt="Theme preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAAwgYx3rZVHKkcHzaj0o-aY4uQUR9cSiiIHeZWMUav98Wyu5uCsopLnH8WXK7_OlFpr68LsKGdGJYaFtmj_xIPDvgxwn7tV3JFa_mvTJXHeOH9Eh0rdkHhZk0BPDZvIl7LrAV0dPd5JRGdSaRb-rhsi4vxrJb2TJEAougQC2yy-1k_torww-sRK0UCeL6AWoCVFNiEXpZoo1iJiwO0svTp6NnNScW9ngShouOp9Zxj2f3PbWivZ7l0J0ZeBhysLutdY2nS2t6TlBK"/>
 </div>
+</div>
+</div>
+</div>
+<div id="tab-reviews" class="hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div class="flex items-center gap-2">
+            <h3 class="text-2xl font-display font-bold">6 Reviews</h3>
+            <div class="flex text-amber-400">
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star_half</span>
+            </div>
+        </div>
+        <select class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-4 py-2 text-sm font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent w-full sm:w-auto sm:min-w-[180px]">
+            <option>Sort by Newest</option>
+            <option>Sort by Oldest</option>
+            <option>Sort by Rating</option>
+        </select>
+    </div>
+    <div class="space-y-4">
+        <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
+            <div class="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800">
+                <div class="flex items-center gap-2 text-amber-400 text-sm">
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                </div>
+                <div class="text-sm text-slate-500">by <span class="text-primary font-semibold">creativewebcreations</span> • 2 years ago</div>
+            </div>
+            <div class="px-4 py-4 text-slate-600 dark:text-slate-300">
+                This does not offer anything extra from what you actually get in elementor pro, different icons doing the same thing.
+            </div>
+        </div>
+        <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
+            <div class="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800">
+                <div class="flex items-center gap-2 text-amber-400 text-sm">
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                </div>
+                <div class="text-sm text-slate-500">by <span class="text-primary font-semibold">Aquamar</span> • 4 years ago</div>
+            </div>
+            <div class="px-4 py-4 text-slate-600 dark:text-slate-300">
+                Recently switched from WP bakery to Elementor. Previously, I used the similar plugin for WP Bakery and was happy to find here was also a version for Elementor.
+            </div>
+        </div>
+        <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
+            <div class="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800">
+                <div class="flex items-center gap-2 text-amber-400 text-sm">
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star</span>
+                    <span class="material-symbols-outlined text-base">star_border</span>
+                </div>
+                <div class="text-sm text-slate-500">by <span class="text-primary font-semibold">fatjay</span> • 5 years ago</div>
+            </div>
+            <div class="px-4 py-4 text-slate-600 dark:text-slate-300">
+                Not answering questions about refunds.
+            </div>
+        </div>
 </div>
 </div>
 </div>
@@ -883,8 +983,32 @@
             updateDots();
             start();
         })();
+
+        (function initDetailTabs() {
+            const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+            const select = document.getElementById('tab-select');
+            const details = document.getElementById('tab-details');
+            const reviews = document.getElementById('tab-reviews');
+            if (!details || !reviews) return;
+
+            const setTab = (tab) => {
+                details.classList.toggle('hidden', tab !== 'details');
+                reviews.classList.toggle('hidden', tab !== 'reviews');
+                buttons.forEach((btn) => {
+                    const isActive = btn.dataset.tab === tab;
+                    btn.classList.toggle('border-primary', isActive);
+                    btn.classList.toggle('text-primary', isActive);
+                    btn.classList.toggle('font-bold', isActive);
+                    btn.classList.toggle('border-transparent', !isActive);
+                    btn.classList.toggle('text-slate-500', !isActive);
+                });
+                if (select) select.value = tab;
+            };
+
+            buttons.forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+            if (select) select.addEventListener('change', () => setTab(select.value));
+            setTab('details');
+        })();
     </script>
 
 </body></html>
-
-
