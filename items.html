@@ -264,15 +264,23 @@
 <p class="mt-3 text-sm text-slate-500">You found <span class="font-bold text-slate-700 dark:text-slate-300">1,629</span> elementor WordPress plugins compatible with Elementor.</p>
 </div>
 <div class="flex flex-col lg:flex-row gap-8">
-<aside class="w-full lg:w-64 flex-shrink-0 space-y-6">
+<div id="filter-overlay" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm hidden lg:hidden" onclick="toggleFilterPanel()"></div>
+<aside id="filters-panel"
+    class="fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] bg-white dark:bg-slate-900 shadow-2xl transform -translate-x-full transition-transform duration-300 overflow-y-auto max-h-screen lg:static lg:translate-x-0 lg:transform-none lg:w-64 lg:max-w-none lg:bg-transparent lg:shadow-none lg:inset-auto lg:overflow-visible lg:max-h-none lg:h-auto lg:top-auto lg:left-auto lg:z-auto flex-shrink-0 space-y-6 p-6 lg:p-0">
 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
 <h2 class="font-bold flex items-center gap-2">
 <span class="material-symbols-outlined text-lg">tune</span> Filter &amp; Refine
                     </h2>
+<button class="lg:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800" onclick="toggleFilterPanel()" aria-label="Close filters">
+<span class="material-symbols-outlined">close</span>
+</button>
 </div>
-<div>
-<h3 class="font-bold text-sm mb-3">Category</h3>
-<div class="space-y-2 text-sm max-h-60 overflow-y-auto custom-scrollbar">
+<details open class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>Category</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 space-y-2 text-sm max-h-60 overflow-y-auto custom-scrollbar">
 <label class="flex justify-between group cursor-pointer">
 <span class="text-slate-600 dark:text-slate-400 group-hover:text-primary">All categories</span>
 <span class="text-slate-400">1,629</span>
@@ -296,10 +304,13 @@
 </label>
 </div>
 </div>
-</div>
-<div class="border-t border-slate-100 dark:border-slate-800 pt-6">
-<h3 class="font-bold text-sm mb-3">Price</h3>
-<div class="flex items-center gap-2">
+</details>
+<details open class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>Price</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 flex items-center gap-2">
 <div class="relative flex-1">
 <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs">$</span>
 <input class="w-full text-xs pl-5 pr-2 py-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded" placeholder="5" type="text"/>
@@ -311,17 +322,25 @@
 </div>
 <button class="p-2 text-primary hover:bg-primary/10 rounded"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
 </div>
-</div>
-<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-6">
-<h3 class="font-bold text-sm">On Sale</h3>
+</details>
+<details class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>On Sale</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 flex items-center justify-between">
 <label class="relative inline-flex items-center cursor-pointer">
 <input class="sr-only peer" type="checkbox" value=""/>
 <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
 </label>
 </div>
-<div class="border-t border-slate-100 dark:border-slate-800 pt-6">
-<h3 class="font-bold text-sm mb-3">Software Version</h3>
-<div class="space-y-2">
+</details>
+<details class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>Software Version</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 space-y-2">
 <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 cursor-pointer">
 <input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
 <span>All Software Versions</span>
@@ -331,10 +350,13 @@
 <span class="text-primary font-medium">WordPress</span>
 </label>
 </div>
-</div>
-<div class="border-t border-slate-100 dark:border-slate-800 pt-6">
-<h3 class="font-bold text-sm mb-3">Compatible With</h3>
-<div class="space-y-2">
+</details>
+<details class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>Compatible With</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 space-y-2">
 <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 cursor-pointer">
 <input checked="" class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
 <span>Elementor</span>
@@ -344,10 +366,13 @@
 <span>WooCommerce</span>
 </label>
 </div>
-</div>
-<div class="border-t border-slate-100 dark:border-slate-800 pt-6">
-<h3 class="font-bold text-sm mb-3">Sales</h3>
-<div class="space-y-2">
+</details>
+<details class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>Sales</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 space-y-2">
 <label class="flex items-center justify-between group cursor-pointer text-sm">
 <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
 <input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
@@ -384,10 +409,13 @@
 <span class="text-slate-400 text-xs">101</span>
 </label>
 </div>
-</div>
-<div class="border-t border-slate-100 dark:border-slate-800 pt-6">
-<h3 class="font-bold text-sm mb-3">Rating</h3>
-<div class="space-y-2">
+</details>
+<details class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>Rating</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 space-y-2">
 <label class="flex items-center justify-between group cursor-pointer text-sm">
 <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
 <input checked="" class="border-slate-300 dark:border-slate-700 text-primary focus:ring-primary h-4 w-4" name="rating" type="radio"/>
@@ -424,10 +452,13 @@
 <span class="text-slate-400 text-xs">496</span>
 </label>
 </div>
-</div>
-<div class="border-t border-slate-100 dark:border-slate-800 pt-6">
-<h3 class="font-bold text-sm mb-3">Date Added</h3>
-<div class="space-y-2">
+</details>
+<details class="border-b border-slate-100 dark:border-slate-800 pb-4">
+<summary class="flex items-center justify-between cursor-pointer text-sm font-bold">
+<span>Date Added</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</summary>
+<div class="mt-3 space-y-2">
 <label class="flex items-center justify-between group cursor-pointer text-sm">
 <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
 <input checked="" class="border-slate-300 dark:border-slate-700 text-primary focus:ring-primary h-4 w-4" name="date" type="radio"/>
@@ -450,11 +481,17 @@
 <span class="text-slate-400 text-xs">2</span>
 </label>
 </div>
-</div>
+</details>
 </aside>
 <div class="flex-grow space-y-4">
 <div class="bg-white dark:bg-card-dark p-3 rounded-lg border border-slate-200 dark:border-slate-800 space-y-3">
+<div class="flex items-center justify-between gap-3">
 <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">Price is in US dollars and excludes tax and handling fees</p>
+<button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md lg:hidden" onclick="toggleFilterPanel()">
+<span class="material-symbols-outlined text-base">tune</span>
+Filters
+</button>
+</div>
 <div class="flex flex-wrap items-center gap-2">
 <button class="btn btn-primary !text-xs !px-3 !py-1.5 !rounded-md">Best match</button>
 <button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md">Best sellers</button>
@@ -462,9 +499,9 @@
 <button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md">Best rated</button>
 <button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md">Trending</button>
 <div class="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
-<button id="view-list-btn" class="icon-btn icon-btn-surface w-9 h-9 view-toggle-active" aria-label="List view"
+<button id="view-list-btn" class="icon-btn icon-btn-surface w-9 h-9 view-toggle-active hidden sm:inline-flex" aria-label="List view"
     aria-pressed="true"><span class="material-symbols-outlined text-xl">view_list</span></button>
-<button id="view-grid-btn" class="icon-btn icon-btn-surface w-9 h-9" aria-label="Grid view"
+<button id="view-grid-btn" class="icon-btn icon-btn-surface w-9 h-9 hidden sm:inline-flex" aria-label="Grid view"
     aria-pressed="false"><span class="material-symbols-outlined text-xl">grid_view</span></button>
 </div>
 </div>
@@ -842,6 +879,22 @@
             }
         }
 
+        function toggleFilterPanel() {
+            const overlay = document.getElementById('filter-overlay');
+            const panel = document.getElementById('filters-panel');
+            if (!overlay || !panel) return;
+
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                panel.classList.remove('-translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                overlay.classList.add('hidden');
+                panel.classList.add('-translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
         function toggleSubMenu(id, trigger) {
             const submenu = document.getElementById(id);
             const icon = trigger.querySelector('.material-symbols-outlined');
@@ -1029,6 +1082,7 @@
     </script>
 
 </body></html>
+
 
 
 
