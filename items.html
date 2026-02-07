@@ -4,7 +4,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Search Results - TemplateKart</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script>
         tailwind.config = {
@@ -12,14 +12,20 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: "#00A8C5",
-                        "background-light": "#f8fafc",
-                        "background-dark": "#0f172a",
-                        "card-light": "#ffffff",
-                        "card-dark": "#1e293b",
+                        primary: "#06B6D4",
+                        "primary-deep": "#0891B2",
+                        accent: "#F97316",
+                        "background-light": "#F6F7FB",
+                        "background-dark": "#0B1220",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#0F172A",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#111827",
+                        "border-light": "#E6E8F0",
+                        "border-dark": "#1F2A3A",
                     },
                     fontFamily: {
-                        display: ["Inter", "sans-serif"],
+                        display: ["Plus Jakarta Sans", "sans-serif"],
                     },
                     borderRadius: {
                         DEFAULT: "12px",
@@ -29,7 +35,32 @@
         };
     </script>
 <style type="text/tailwindcss">
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .nav-item:hover .sub-menu {
+            display: block;
+        }
+        .sub-menu {
+            display: none;
+        }
+        .dropdown-trigger:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu {
+            display: none;
+        }
+        .nested-dropdown-trigger:hover .nested-dropdown-menu {
+            display: block;
+        }
+        .nested-dropdown-menu {
+            display: none;
+        }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
@@ -37,52 +68,188 @@
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
+        @media (max-width: 1024px) {
+            .mobile-menu-hidden {
+                display: none;
+            }
+        }
+        @layer components {
+            .btn {
+                @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900;
+            }
+            .btn-primary {
+                @apply bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-deep;
+            }
+            .btn-outline {
+                @apply border border-border-light dark:border-border-dark text-slate-900 dark:text-slate-100 hover:bg-slate-100/70 dark:hover:bg-slate-800/70;
+            }
+            .btn-ghost {
+                @apply text-slate-600 dark:text-slate-300 hover:text-primary;
+            }
+            .btn-chip {
+                @apply px-5 py-2 rounded-full text-xs font-semibold bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition-colors;
+            }
+            .btn-chip-active {
+                @apply bg-primary text-white shadow shadow-primary/30;
+            }
+            .icon-btn {
+                @apply w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200;
+            }
+        .icon-btn-surface {
+            @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:scale-105;
+        }
+        .items-grid {
+            @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+        }
+        .items-grid .item-card {
+            @apply flex flex-col;
+        }
+        .items-grid .item-card > div {
+            @apply flex flex-col;
+        }
+        .items-grid .item-card-media {
+            @apply w-full h-48 md:w-full md:h-52;
+        }
+        .items-grid .item-card-side {
+            @apply w-full md:w-full border-t md:border-t border-l-0 md:min-w-0 md:max-w-none;
+        }
+        .view-toggle-active {
+            @apply bg-primary text-white border-transparent shadow-lg shadow-primary/20;
+        }
+    }
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">
-<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-16">
-<div class="flex items-center gap-8">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined text-white text-xl">shopping_cart</span>
-</div>
-<span class="text-xl font-bold tracking-tight text-slate-800 dark:text-white">Template<span class="text-primary">Kart</span></span>
-</div>
-<nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-<a class="hover:text-primary transition-colors" href="#">Web Themes</a>
-<a class="text-primary" href="#">Code</a>
-<a class="hover:text-primary transition-colors" href="#">Video</a>
-<a class="hover:text-primary transition-colors" href="#">Audio</a>
-<a class="hover:text-primary transition-colors" href="#">Graphics</a>
-</nav>
-</div>
-<div class="flex items-center gap-4">
-<button class="text-slate-600 dark:text-slate-400 p-2"><span class="material-symbols-outlined">shopping_basket</span></button>
-<button class="text-sm font-semibold px-4 py-2 hover:text-primary">Sign In</button>
-<button class="bg-primary hover:bg-opacity-90 text-white px-5 py-2.5 rounded-full text-sm font-bold transition-all">Become an Author</button>
-<button class="p-2 bg-slate-100 dark:bg-slate-800 rounded-full" onclick="document.documentElement.classList.toggle('dark')">
-<span class="material-symbols-outlined text-sm">dark_mode</span>
-</button>
-</div>
-</div>
-</div>
-<div class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex items-center space-x-6 py-3 text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
-<a class="text-primary border-b-2 border-primary pb-1" href="#">Wordpress</a>
-<a class="hover:text-primary" href="#">Elementor</a>
-<a class="hover:text-primary" href="#">Shopify</a>
-<a class="hover:text-primary" href="#">HTML</a>
-<a class="hover:text-primary" href="#">Marketing</a>
-<a class="hover:text-primary" href="#">UI Templates</a>
-<a class="hover:text-primary" href="#">Plugins</a>
-<a class="hover:text-primary" href="#">More</a>
-</div>
-</div>
-</div>
-</header>
+<header
+        class="border-b border-border-light dark:border-border-dark bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <button id="mobile-menu-button"
+                    class="lg:hidden text-slate-500 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+                    onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-primary to-sky-500 rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/30">
+                        <span class="material-symbols-outlined text-lg">category</span>
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight">Template<span
+                            class="text-primary">Kart</span></span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button
+                    class="btn-ghost icon-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+                    aria-label="Cart">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                </button>
+                <button
+                    class="btn btn-outline mobile-menu-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">Sign
+                    In</button>
+                <button
+                    class="btn btn-primary mobile-menu-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">Become
+                    an Author</button>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border-t border-border-light dark:border-border-dark mobile-menu-hidden">
+            <div class="max-w-7xl mx-auto px-4">
+                <nav class="flex items-center space-x-8 h-12 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                    <div class="h-full flex items-center nav-item relative">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
+                            <span>Web Themes</span>
+                        </a>
+                    </div>
+                    <div class="h-full flex items-center nav-item relative border-b-2 border-primary">
+                        <a class="text-primary hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
+                            <span>Code</span>
+                        </a>
+                    </div>
+                    <div class="h-full flex items-center nav-item relative">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
+                            <span>Video</span>
+                        </a>
+                    </div>
+                    <div class="h-full flex items-center nav-item relative">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
+                            <span>Audio</span>
+                        </a>
+                    </div>
+                    <div class="h-full flex items-center nav-item relative">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
+                            <span>Graphics</span>
+                        </a>
+                    </div>
+                    <div class="h-full flex items-center nav-item relative">
+                        <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">
+                            <span>Photos</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div
+            class="bg-slate-50/80 dark:bg-slate-900/50 border-t border-border-light dark:border-border-dark mobile-menu-hidden">
+            <div class="max-w-7xl mx-auto px-4 overflow-x-auto no-scrollbar">
+                <div
+                    class="flex items-center space-x-6 h-10 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300 whitespace-nowrap">
+                    <a class="hover:text-primary border-b-2 border-primary text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded-none"
+                        href="#">WordPress</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Elementor</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Shopify</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">HTML</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Marketing</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">UI Templates</a>
+                    <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">Plugins</a>
+                    <div class="h-full flex items-center relative dropdown-trigger">
+                        <a class="hover:text-primary h-full flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                            href="#">More</a>
+                        <div
+                            class="dropdown-menu absolute top-full left-0 w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl rounded-b-lg py-2 z-50">
+                            <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                href="#">Email Templates</a>
+                            <div class="relative nested-dropdown-trigger">
+                                <a class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                    href="#">
+                                    <span>Fonts</span>
+                                    <span class="material-symbols-outlined text-sm">chevron_right</span>
+                                </a>
+                                <div
+                                    class="nested-dropdown-menu absolute top-0 left-full w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl rounded-lg py-2 z-[60]">
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                        href="#">Serif</a>
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                        href="#">Sans Serif</a>
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                        href="#">Display</a>
+                                    <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                        href="#">Monospace</a>
+                                </div>
+                            </div>
+                            <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                href="#">3D Assets</a>
+                            <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                href="#">Mobile Apps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 <div class="mb-8">
 <div class="flex gap-2">
@@ -92,7 +259,7 @@
 <span class="material-symbols-outlined">close</span>
 </button>
 </div>
-<button class="bg-[#84B026] hover:bg-opacity-90 text-white px-8 py-3 rounded-lg font-bold transition-all">Search</button>
+<button class="btn btn-primary !px-8 !py-3 !rounded-lg">Search</button>
 </div>
 <p class="mt-3 text-sm text-slate-500">You found <span class="font-bold text-slate-700 dark:text-slate-300">1,629</span> elementor WordPress plugins compatible with Elementor.</p>
 </div>
@@ -286,27 +453,30 @@
 </div>
 </aside>
 <div class="flex-grow space-y-4">
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-card-dark p-3 rounded-lg border border-slate-200 dark:border-slate-800">
-<p class="text-sm font-medium">Price is in US dollars and excludes tax and handling fees</p>
-<div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-<button class="px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md text-xs font-bold">Best match</button>
-<button class="px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-xs font-medium">Best sellers</button>
-<button class="px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-xs font-medium">Newest</button>
-<button class="px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-xs font-medium">Best rated</button>
-<button class="px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md text-xs font-medium">Trending</button>
-<div class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
-<button class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-xl">view_list</span></button>
-<button class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-xl">grid_view</span></button>
+<div class="bg-white dark:bg-card-dark p-3 rounded-lg border border-slate-200 dark:border-slate-800 space-y-3">
+<p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">Price is in US dollars and excludes tax and handling fees</p>
+<div class="flex flex-wrap items-center gap-2">
+<button class="btn btn-primary !text-xs !px-3 !py-1.5 !rounded-md">Best match</button>
+<button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md">Best sellers</button>
+<button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md">Newest</button>
+<button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md">Best rated</button>
+<button class="btn btn-outline !text-xs !px-3 !py-1.5 !rounded-md">Trending</button>
+<div class="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button id="view-list-btn" class="icon-btn icon-btn-surface w-9 h-9 view-toggle-active" aria-label="List view"
+    aria-pressed="true"><span class="material-symbols-outlined text-xl">view_list</span></button>
+<button id="view-grid-btn" class="icon-btn icon-btn-surface w-9 h-9" aria-label="Grid view"
+    aria-pressed="false"><span class="material-symbols-outlined text-xl">grid_view</span></button>
 </div>
 </div>
-<div class="space-y-4">
-<div class="bg-card-light dark:bg-card-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group/card">
+<div id="items-list" class="space-y-4">
+<div class="item-card bg-card-light dark:bg-card-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group/card">
 <div class="flex flex-col md:flex-row">
-<div class="w-full md:w-56 h-40 md:h-auto overflow-hidden bg-slate-100 dark:bg-slate-800 relative flex-shrink-0">
+<div class="item-card-media w-full md:w-56 h-40 md:h-auto overflow-hidden bg-slate-100 dark:bg-slate-800 relative flex-shrink-0">
 <img alt="WooCommerce Page Builder" class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvdx3fVBiitUbdOCJfgwt3UrrxTdcTlPnpFnv2RVhwPLMdS5n2v2kg5EM_o-RaG3P6QbM-vz0J9Hz_8GVqLgqYRB7jVOenvN6d2aL0Mk_swNNd3DLt4SWP68a1tiFFVCVgGxGu82k5MINorOI_CDVAd74R_VAGWaz0MPcsFohYczpOSvgIY2kj-eSAxfFkmjJmyD-N3HIUqQLU4D77GgsoSwl7TGBfQmATXVZq_-x3DoZ0pM5Q4wpHi-ZOh7XMk_1sdscrEaC3W1o"/>
 <div class="absolute top-3 right-3 opacity-0 group-hover/card:opacity-100 transition-opacity">
-<button class="p-1.5 bg-white shadow-sm text-slate-400 hover:text-red-500 rounded-full flex items-center justify-center transition-colors">
-<span class="material-symbols-outlined text-xl">favorite</span>
+<button class="icon-btn icon-btn-surface w-9 h-9" aria-label="Favorite">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-lg"
+    style="font-variation-settings: 'FILL' 1">favorite</span>
 </button>
 </div>
 </div>
@@ -329,7 +499,7 @@
 </div>
 </div>
 </div>
-<div class="w-full md:w-[235px] py-4 px-5 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 flex flex-col justify-between bg-slate-50/50 dark:bg-slate-800/20">
+<div class="item-card-side w-full md:w-[235px] md:min-w-[235px] md:max-w-[235px] py-4 px-5 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 flex flex-col justify-between bg-slate-50/50 dark:bg-slate-800/20">
 <div>
 <div class="text-2xl font-bold text-slate-900 dark:text-white mb-0.5">$29</div>
 <div class="flex items-center gap-1 mb-1">
@@ -346,21 +516,22 @@
 <p class="text-[9px] text-slate-400 mt-0.5">Last updated: 22 Dec 23</p>
 </div>
 <div class="mt-4 flex gap-2">
-<button class="flex-grow bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-1.5 px-4 rounded text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors shadow-sm">Live Preview</button>
-<button class="bg-primary hover:bg-opacity-90 text-white p-2 rounded transition-all flex items-center justify-center shadow-sm">
-<span class="material-symbols-outlined text-lg">shopping_cart</span>
+<button class="btn btn-outline flex-grow !text-xs !py-1.5 !rounded-md">Live Preview</button>
+<button class="icon-btn bg-primary text-white shadow-sm hover:bg-primary-deep" aria-label="Add to cart">
+    <span class="material-symbols-outlined text-lg">shopping_cart</span>
 </button>
 </div>
 </div>
 </div>
 </div>
-<div class="bg-card-light dark:bg-card-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group/card">
+<div class="item-card bg-card-light dark:bg-card-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow group/card">
 <div class="flex flex-col md:flex-row">
-<div class="w-full md:w-56 h-40 md:h-auto overflow-hidden bg-slate-100 dark:bg-slate-800 relative flex-shrink-0">
+<div class="item-card-media w-full md:w-56 h-40 md:h-auto overflow-hidden bg-slate-100 dark:bg-slate-800 relative flex-shrink-0">
 <img alt="TM Elementor Addons" class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD2NAOXMERZIoLvDtbaI0xUrKvS1esO_edFV6BLbUn0M3BsPYqowrfHGj7RFjorE7XoiX6GCLwDN5SX7hd3o_-frm2Cl1CRXPJSlQ8eWjYwQlP-gnozwo6_7f2E9yNCGdJcpu09XaPae7Fqr9ch7_tcmQMUx-hNgg71chkJA44e_vvf1Hx7Y3synNdo4_fEsE_845ikYm5ktOl-pon_BBIlOK6WpGeU5y6yVTq20yiqCmr7EIhBoH-HkoicrRLeHJJWVISQYcgziI"/>
 <div class="absolute top-3 right-3 opacity-0 group-hover/card:opacity-100 transition-opacity">
-<button class="p-1.5 bg-white shadow-sm text-slate-400 hover:text-red-500 rounded-full flex items-center justify-center transition-colors">
-<span class="material-symbols-outlined text-xl">favorite</span>
+<button class="icon-btn icon-btn-surface w-9 h-9" aria-label="Favorite">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-lg"
+    style="font-variation-settings: 'FILL' 1">favorite</span>
 </button>
 </div>
 </div>
@@ -383,7 +554,7 @@
 </div>
 </div>
 </div>
-<div class="w-full md:w-[235px] py-4 px-5 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 flex flex-col justify-between bg-slate-50/50 dark:bg-slate-800/20">
+<div class="item-card-side w-full md:w-[235px] md:min-w-[235px] md:max-w-[235px] py-4 px-5 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 flex flex-col justify-between bg-slate-50/50 dark:bg-slate-800/20">
 <div>
 <div class="text-2xl font-bold text-slate-900 dark:text-white mb-0.5">$45</div>
 <div class="flex items-center gap-1 mb-1">
@@ -400,9 +571,9 @@
 <p class="text-[9px] text-slate-400 mt-0.5">Last updated: 15 Jan 24</p>
 </div>
 <div class="mt-4 flex gap-2">
-<button class="flex-grow bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-1.5 px-4 rounded text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors shadow-sm">Live Preview</button>
-<button class="bg-primary hover:bg-opacity-90 text-white p-2 rounded transition-all flex items-center justify-center shadow-sm">
-<span class="material-symbols-outlined text-lg">shopping_cart</span>
+<button class="btn btn-outline flex-grow !text-xs !py-1.5 !rounded-md">Live Preview</button>
+<button class="icon-btn bg-primary text-white shadow-sm hover:bg-primary-deep" aria-label="Add to cart">
+    <span class="material-symbols-outlined text-lg">shopping_cart</span>
 </button>
 </div>
 </div>
@@ -411,75 +582,455 @@
 </div>
 <div class="flex justify-center pt-10">
 <nav class="flex items-center gap-2">
-<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-primary hover:text-white transition-all">1</button>
-<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-primary hover:text-white transition-all">2</button>
-<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-primary hover:text-white transition-all">3</button>
-<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-primary hover:text-white transition-all">4</button>
+<button class="btn btn-primary !w-10 !h-10 !p-0 !rounded-lg" aria-current="page">1</button>
+<button class="btn btn-outline !w-10 !h-10 !p-0 !rounded-lg">2</button>
+<button class="btn btn-outline !w-10 !h-10 !p-0 !rounded-lg">3</button>
+<button class="btn btn-outline !w-10 !h-10 !p-0 !rounded-lg">4</button>
 <span class="px-2 text-slate-400">...</span>
-<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-primary hover:text-white transition-all">55</button>
-<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-primary hover:text-white transition-all"><span class="material-symbols-outlined">chevron_right</span></button>
+<button class="btn btn-outline !w-10 !h-10 !p-0 !rounded-lg">55</button>
+<button class="btn btn-outline !w-10 !h-10 !p-0 !rounded-lg" aria-label="Next page"><span class="material-symbols-outlined">chevron_right</span></button>
 </nav>
 </div>
 </div>
 </div>
 </main>
-<footer class="bg-slate-900 text-white mt-20 py-16">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-<div class="space-y-6">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined text-white text-xl">shopping_cart</span>
-</div>
-<span class="text-xl font-bold tracking-tight">Template<span class="text-primary">Kart</span></span>
-</div>
-<p class="text-slate-400 text-sm leading-relaxed">
-                        TemplateKart is a curated marketplace where you can buy everything you need to create a website. Hundreds of independent developers sell their products here.
-                    </p>
-<div class="flex gap-4">
-<a class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
-<span class="material-symbols-outlined text-sm">social_leaderboard</span>
-</a>
-<a class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
-<span class="material-symbols-outlined text-sm">photo_camera</span>
-</a>
-<a class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
-<span class="material-symbols-outlined text-sm">alternate_email</span>
-</a>
-</div>
-</div>
-<div>
-<h4 class="font-bold mb-6">Marketplace</h4>
-<ul class="space-y-4 text-sm text-slate-400">
-<li><a class="hover:text-primary transition-colors" href="#">WordPress Themes</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">HTML Templates</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Shopify Themes</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">UI Templates</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold mb-6">Company</h4>
-<ul class="space-y-4 text-sm text-slate-400">
-<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Affiliate Program</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold mb-6">Support</h4>
-<ul class="space-y-4 text-sm text-slate-400">
-<li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Contact Support</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Submit Ticket</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Market Rules</a></li>
-</ul>
-</div>
-</div>
-<div class="mt-16 pt-8 border-t border-slate-800 text-center text-slate-500 text-xs">
-                © 2024 TemplateKart Premium Digital Assets. All rights reserved.
+<footer class="bg-slate-950 text-slate-400 py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-12 mb-16">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-6 text-white">
+                        <div class="w-8 h-8 bg-gradient-to-br from-primary to-sky-500 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-lg">category</span>
+                        </div>
+                        <span class="font-extrabold text-xl">Template<span class="text-primary">Kart</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">TemplateKart is a curated marketplace where you can buy
+                        everything you need to create a website. Hundreds of independent developers sell their products
+                        here.</p>
+                    <div class="flex space-x-4">
+                        <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+                            href="#"><span class="material-symbols-outlined text-xl">social_leaderboard</span></a>
+                        <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+                            href="#"><span class="material-symbols-outlined text-xl">camera_alt</span></a>
+                        <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+                            href="#"><span class="material-symbols-outlined text-xl">movie</span></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6">Marketplace</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a class="hover:text-primary transition-colors" href="#">WordPress Themes</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">HTML Templates</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Shopify Themes</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">UI Templates</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6">Company</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Affiliate Program</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6">Support</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Contact Support</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Submit Ticket</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Market Rules</a></li>
+                    </ul>
+                </div>
             </div>
-</div>
+            <div class="border-t border-slate-800 pt-10 text-center text-xs">
+                (c) 2024 TemplateKart Premium Digital Assets. All rights reserved.
+            </div>
+        </div>
 </footer>
+    <div class="fixed bottom-8 right-8 z-50">
+        <button
+            class="w-12 h-12 bg-white dark:bg-slate-800 rounded-full shadow-2xl border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:scale-110 transition-transform"
+            onclick="document.documentElement.classList.toggle('dark')">
+            <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+            <span class="material-symbols-outlined hidden dark:block text-yellow-400">light_mode</span>
+        </button>
+    </div>
+
+
+
+
+
+<!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-300 opacity-0"
+            id="mobile-menu-backdrop" onclick="toggleMobileMenu()"></div>
+
+        <!-- Menu Panel -->
+        <div class="fixed inset-y-0 right-0 z-[70] w-full max-w-xs sm:max-w-sm overflow-y-auto bg-white dark:bg-slate-900 shadow-2xl transition-transform duration-300 transform translate-x-full border-l border-border-light dark:border-border-dark"
+            id="mobile-menu-panel">
+            <div
+                class="flex items-center justify-between px-6 py-5 border-b border-border-light dark:border-border-dark sticky top-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-10">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-primary to-sky-500 rounded-lg flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined text-lg">category</span>
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">Template<span
+                            class="text-primary">Kart</span></span>
+                </div>
+                <button type="button"
+                    class="text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+                    onclick="toggleMobileMenu()">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+
+            <div class="px-4 py-6 space-y-8">
+                <!-- Main Navigation -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Menu</h3>
+                    <nav class="flex flex-col space-y-1">
+                        <!-- Web Themes (Collapsible) -->
+                        <div class="relative">
+                            <button onclick="toggleSubMenu('web-themes-submenu', this)"
+                                class="w-full flex items-center justify-between py-2 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary font-medium text-lg transition-colors group">
+                                <span>Web Themes</span>
+                                <span
+                                    class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl transition-transform duration-200">expand_more</span>
+                            </button>
+                            <div id="web-themes-submenu"
+                                class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">WordPress</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Elementor</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Shopify</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">HTML</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Marketing</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">UI
+                            Templates</a>
+                        <a href="#"
+                            class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Plugins</a>
+
+                                <!-- More (Nested Collapsible) -->
+                                <div class="relative">
+                                    <button onclick="toggleSubMenu('more-submenu', this)"
+                                        class="w-full flex items-center justify-between py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base transition-colors group">
+                                        <span>More</span>
+                                        <span
+                                            class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl transition-transform duration-200">expand_more</span>
+                                    </button>
+                                    <div id="more-submenu"
+                                        class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
+                                        <a href="#"
+                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Email
+                                    Templates</a>
+
+                                        <!-- Fonts (Deeply Nested Collapsible) -->
+                                        <div class="relative">
+                                            <button onclick="toggleSubMenu('fonts-submenu', this)"
+                                                class="w-full flex items-center justify-between py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm transition-colors group">
+                                                <span>Fonts</span>
+                                                <span
+                                                    class="material-symbols-outlined text-slate-400 group-hover:text-primary text-lg transition-transform duration-200">expand_more</span>
+                                            </button>
+                                            <div id="fonts-submenu"
+                                                class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
+                                                <a href="#"
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Serif</a>
+                                                <a href="#"
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Sans
+                                                    Serif</a>
+                                                <a href="#"
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Display</a>
+                                                <a href="#"
+                                                    class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Monospace</a>
+                                            </div>
+                                        </div>
+
+                                        <a href="#"
+                                            class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">3D
+                                            Assets</a>
+                                        <a href="#"
+                                            class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset rounded">Mobile
+                                            Apps</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="#"
+                            class="flex items-center justify-between py-2 text-primary font-medium text-lg transition-colors bg-primary/5 -mx-4 px-4 rounded-lg">
+                            <span>Code</span>
+                            <span class="material-symbols-outlined text-primary text-xl">chevron_right</span>
+                        </a>
+                        <a href="#"
+                            class="flex items-center justify-between py-2 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary font-medium text-lg transition-colors group">
+                            <span>Video</span>
+                            <span
+                                class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">chevron_right</span>
+                        </a>
+                        <a href="#"
+                            class="flex items-center justify-between py-2 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary font-medium text-lg transition-colors group">
+                            <span>Audio</span>
+                            <span
+                                class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">chevron_right</span>
+                        </a>
+                        <a href="#"
+                            class="flex items-center justify-between py-2 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary font-medium text-lg transition-colors group">
+                            <span>Graphics</span>
+                            <span
+                                class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">chevron_right</span>
+                        </a>
+                        <a href="#"
+                            class="flex items-center justify-between py-2 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary font-medium text-lg transition-colors group">
+                            <span>Photos</span>
+                            <span
+                                class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">chevron_right</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-6 border-t border-border-light dark:border-border-dark space-y-4">
+                    <button
+                        class="btn btn-outline w-full !rounded-xl !py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">
+                        <span class="material-symbols-outlined">login</span>
+                        <span>Sign In</span>
+                    </button>
+                    <button
+                        class="btn btn-primary w-full !rounded-xl !py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900">
+                        <span class="material-symbols-outlined">rocket_launch</span>
+                        <span>Become an Author</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const backdrop = document.getElementById('mobile-menu-backdrop');
+            const panel = document.getElementById('mobile-menu-panel');
+            const menuButton = document.getElementById('mobile-menu-button');
+
+            if (overlay.classList.contains('hidden')) {
+                // Open
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    panel.classList.remove('translate-x-full');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+                menuButton?.setAttribute('aria-expanded', 'true');
+            } else {
+                // Close
+                backdrop.classList.add('opacity-0');
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 300);
+                menuButton?.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function toggleSubMenu(id, trigger) {
+            const submenu = document.getElementById(id);
+            const icon = trigger.querySelector('.material-symbols-outlined');
+
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        (function initWeeklyCarousel() {
+            const track = document.getElementById('weekly-track');
+            if (!track) return;
+
+            const prev = document.getElementById('weekly-prev');
+            const next = document.getElementById('weekly-next');
+            const dots = Array.from(document.querySelectorAll('#weekly-dots [data-weekly-dot]'));
+            let index = 0;
+            let perView = 1;
+            let timer = null;
+            let isAnimating = false;
+            let startX = 0;
+            let deltaX = 0;
+
+            const getPerView = () => {
+                if (window.innerWidth >= 1024) return 3;
+                if (window.innerWidth >= 768) return 2;
+                return 1;
+            };
+
+            const buildClones = () => {
+                track.querySelectorAll('[data-clone="true"]').forEach((node) => node.remove());
+                const originals = Array.from(track.children);
+                perView = getPerView();
+                const headClones = originals.slice(0, perView).map((node) => {
+                    const clone = node.cloneNode(true);
+                    clone.setAttribute('data-clone', 'true');
+                    return clone;
+                });
+                const tailClones = originals.slice(-perView).map((node) => {
+                    const clone = node.cloneNode(true);
+                    clone.setAttribute('data-clone', 'true');
+                    return clone;
+                });
+                tailClones.forEach((c) => track.insertBefore(c, track.firstChild));
+                headClones.forEach((c) => track.appendChild(c));
+                index = perView;
+            };
+
+            const getAllSlides = () => Array.from(track.children);
+            const getOriginalCount = () => Array.from(track.children).filter((n) => !n.hasAttribute('data-clone')).length;
+
+            const updateDots = () => {
+                const total = getOriginalCount();
+                const active = (index - perView + total) % total;
+                dots.forEach((dot, i) => {
+                    if (i === active) {
+                        dot.classList.add('bg-primary');
+                        dot.classList.remove('bg-slate-300', 'dark:bg-white/20');
+                    } else {
+                        dot.classList.remove('bg-primary');
+                        dot.classList.add('bg-slate-300', 'dark:bg-white/20');
+                    }
+                });
+            };
+
+            const jumpToIndex = (i) => {
+                const slides = getAllSlides();
+                const offset = slides[i].offsetLeft;
+                track.style.transition = 'none';
+                track.style.transform = `translateX(${-offset}px)`;
+                track.offsetHeight;
+                track.style.transition = '';
+            };
+
+            const goTo = (i) => {
+                if (isAnimating) return;
+                const slides = getAllSlides();
+                const total = getOriginalCount();
+                isAnimating = true;
+                index = i;
+                const offset = slides[index].offsetLeft;
+                track.style.transform = `translateX(${-offset}px)`;
+                updateDots();
+
+                setTimeout(() => {
+                    if (index >= total + perView) {
+                        index = perView;
+                        jumpToIndex(index);
+                        updateDots();
+                    } else if (index < perView) {
+                        index = total + perView - 1;
+                        jumpToIndex(index);
+                        updateDots();
+                    }
+                    isAnimating = false;
+                }, 520);
+            };
+
+            const start = () => {
+                stop();
+                timer = setInterval(() => goTo(index + 1), 4500);
+            };
+
+            const stop = () => {
+                if (timer) clearInterval(timer);
+                timer = null;
+            };
+
+            const onPointerDown = (e) => {
+                startX = e.clientX || e.touches?.[0]?.clientX || 0;
+                deltaX = 0;
+                stop();
+            };
+
+            const onPointerMove = (e) => {
+                const currentX = e.clientX || e.touches?.[0]?.clientX || 0;
+                deltaX = currentX - startX;
+            };
+
+            const onPointerUp = () => {
+                if (Math.abs(deltaX) > 40) {
+                    if (deltaX < 0) goTo(index + 1);
+                    else goTo(index - 1);
+                } else {
+                    start();
+                }
+                deltaX = 0;
+            };
+
+            prev?.addEventListener('click', () => goTo(index - 1));
+            next?.addEventListener('click', () => goTo(index + 1));
+            dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i + perView)));
+
+            track.addEventListener('mouseenter', stop);
+            track.addEventListener('mouseleave', start);
+            prev?.addEventListener('mouseenter', stop);
+            prev?.addEventListener('mouseleave', start);
+            next?.addEventListener('mouseenter', stop);
+            next?.addEventListener('mouseleave', start);
+
+            track.addEventListener('pointerdown', onPointerDown);
+            track.addEventListener('pointermove', onPointerMove);
+            track.addEventListener('pointerup', onPointerUp);
+            track.addEventListener('pointerleave', onPointerUp);
+            track.addEventListener('touchstart', onPointerDown, { passive: true });
+            track.addEventListener('touchmove', onPointerMove, { passive: true });
+            track.addEventListener('touchend', onPointerUp);
+
+            window.addEventListener('resize', () => {
+                buildClones();
+                jumpToIndex(index);
+                updateDots();
+            });
+
+            buildClones();
+            jumpToIndex(index);
+            updateDots();
+            start();
+        })();
+
+        (function initItemsViewToggle() {
+            const listBtn = document.getElementById('view-list-btn');
+            const gridBtn = document.getElementById('view-grid-btn');
+            const list = document.getElementById('items-list');
+            if (!listBtn || !gridBtn || !list) return;
+
+            const setView = (mode) => {
+                const isGrid = mode === 'grid';
+                list.classList.toggle('items-grid', isGrid);
+                list.classList.toggle('space-y-4', !isGrid);
+                listBtn.classList.toggle('view-toggle-active', !isGrid);
+                gridBtn.classList.toggle('view-toggle-active', isGrid);
+                listBtn.setAttribute('aria-pressed', (!isGrid).toString());
+                gridBtn.setAttribute('aria-pressed', isGrid.toString());
+            };
+
+            listBtn.addEventListener('click', () => setView('list'));
+            gridBtn.addEventListener('click', () => setView('grid'));
+            setView('list');
+        })();
+    </script>
 
 </body></html>
+
+
+
+
+
