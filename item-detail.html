@@ -316,7 +316,7 @@
                     Live Preview
                     <span class="material-symbols-outlined">visibility</span>
 </button>
-<button class="btn btn-outline w-full sm:w-auto !rounded-full !px-6 !py-3 sm:!px-10 sm:!py-4">
+<button id="screenshot-button" class="btn btn-outline w-full sm:w-auto !rounded-full !px-6 !py-3 sm:!px-10 sm:!py-4" type="button">
                     Screenshot
                 </button>
 </div>
@@ -625,6 +625,37 @@ Use, by you or one client, in a single end product which end users are not charg
 </div>
 </div>
 </main>
+
+<div id="screenshot-viewer" class="fixed inset-0 z-[70] hidden">
+    <div id="screenshot-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm opacity-0 transition-opacity duration-200"></div>
+    <div class="relative w-full h-full flex items-center justify-center px-4 py-6">
+        <button id="screenshot-close" class="absolute top-6 right-6 icon-btn icon-btn-surface text-slate-700 dark:text-slate-200">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <button id="screenshot-prev" class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 icon-btn icon-btn-surface text-slate-700 dark:text-slate-200">
+            <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <button id="screenshot-next" class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 icon-btn icon-btn-surface text-slate-700 dark:text-slate-200">
+            <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2">
+            <button id="zoom-out" class="icon-btn icon-btn-surface text-slate-700 dark:text-slate-200">
+                <span class="material-symbols-outlined">zoom_out</span>
+            </button>
+            <button id="zoom-in" class="icon-btn icon-btn-surface text-slate-700 dark:text-slate-200">
+                <span class="material-symbols-outlined">zoom_in</span>
+            </button>
+            <button id="zoom-reset" class="icon-btn icon-btn-surface text-slate-700 dark:text-slate-200">
+                <span class="material-symbols-outlined">restart_alt</span>
+            </button>
+        </div>
+
+        <div id="screenshot-stage" class="relative w-full max-w-5xl max-h-[80vh] flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-slate-900/40">
+            <img id="screenshot-image" class="max-w-full max-h-[80vh] object-contain transition-transform duration-200" alt="Screenshot preview"/>
+        </div>
+    </div>
+</div>
 <footer class="bg-slate-950 text-slate-400 py-20 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid grid-cols-2 md:grid-cols-5 gap-12 mb-16">
@@ -1112,6 +1143,113 @@ Use, by you or one client, in a single end product which end users are not charg
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') closePanel();
+            });
+        })();
+
+        (function initScreenshotViewer() {
+            const trigger = document.getElementById('screenshot-button');
+            const viewer = document.getElementById('screenshot-viewer');
+            const backdrop = document.getElementById('screenshot-backdrop');
+            const closeBtn = document.getElementById('screenshot-close');
+            const prevBtn = document.getElementById('screenshot-prev');
+            const nextBtn = document.getElementById('screenshot-next');
+            const img = document.getElementById('screenshot-image');
+            const zoomIn = document.getElementById('zoom-in');
+            const zoomOut = document.getElementById('zoom-out');
+            const zoomReset = document.getElementById('zoom-reset');
+            const stage = document.getElementById('screenshot-stage');
+            if (!trigger || !viewer || !backdrop || !closeBtn || !img || !stage) return;
+
+            const screenshots = [
+                "https://lh3.googleusercontent.com/aida-public/AB6AXuCCJJUOoybev_swpHUYMbV5n4ndXGHzRUHdM2Q_bkr9GT6cmyoqHxruPMzglAcZuPLc1-SIq3bjAHaF1Fp6D--pfo45KYu1_a-VDHsu5rABcM_mkkfjRAQzhjJalrOgHeroSt3axYO4YJJq-CcTf8rYip0Xc6OYTLcVuGB8QyZ-A5HObXyZ2wsNfCgSMlOBG5BesJ0j0Yal_aQSAy7pD6GYrgddW0WOSXVM0ERjuf_EUMBj31NTV_76v94XJetWNIMLKBpsAYzKHcJN",
+                "https://lh3.googleusercontent.com/aida-public/AB6AXuAoYhr3xMf1xb0BzDHfmOBUla8LmGy4crWtjEsMdLadlx3eXgHLDE_m4xExa_fUqlHuIf_229Zh9B0BRS6miTAlMxFKzUna-2jYDJfNz7iRll913p12LnnQir4IPPuOzYquJnEn2PgDB4gcpOvN-5YM9FWmS2fm16GTroCOSzQiyjShJM3SXke8GlkCzlaiHcHFnQkVh96JVhiaNpIG5hf6j5-G7GHpttbTdHXjWmAbzhS8RS_4uu8UANtcmgim2zSKtRJDVuwu5_IN",
+                "https://lh3.googleusercontent.com/aida-public/AB6AXuAmxv45spXtAXs1X3gosXVs87QEuECJQpgUGw-nlp5c2BtRSItgXUUL056SvyTI61HFCOFy9Cfxk5MItGlmhxva1GBnUMSXldTR2Gl6F5xvJy_PRRKQ66cBU3JP2IlqIpG8WF6EGCBltxTZAr0u3vH7Z_xNPbBsUJVLlsSTKGEF4c420NhfZd65yPoQIGJPE9iWXVhJ4bcOu0FNKQP_3m_qzO5akTsbQOOayXn0s2KJ9cAf2eusbm0rArx8L8VSMOL6OKdmuUe74FIP",
+                "https://lh3.googleusercontent.com/aida-public/AB6AXuBQBWRlGxYGS8oqFlYEJoovHbCW5hBizzOINNoZ6fGrDcz6HsHUMgU8KrVXQS-hKn2jvn2M_6hP053F7JBtN3Oyfp-OxgWdtjij99X5tEyShbEe_1BMuICehLvjksFO1Ssxu_S1a-SdMuGrQL7aGYciMRYPz6-82iIZSfWI0TNUiBxnHyJVRCmoDl--xuKdZi2YuRRm-UyVFNuF4Bt-jM6BYrsFh14wXoWWN2hmTI0v9G6gkKFtd65l-2Sm34-dRIrANUOKNaTH7JSo",
+                "https://lh3.googleusercontent.com/aida-public/AB6AXuC5HDWyxk7VU8513F7otfx5nBCUgL6OFJkMvk_JNsoTyI482Fit30wa0HfM7odvgojrcIYwyVCXWa5v9jNBihJ8w9YUifsoKjQag7SUk028NH8_9VsDI5lCctIY1TsPuZABnJPNDYE0Ns09TeidJ6B1DLZlnOIbStHpUGQpDTC-BqXZsibdlgQOcNOwOCbnpnHvZeyxdHwuQxbiJaBZ03dp31fSBhczke-OA9bo17TTeeSyCai_hYb8rv87IxNmviFqBtf7Y2zkKACE",
+                "https://lh3.googleusercontent.com/aida-public/AB6AXuCAAwgYx3rZVHKkcHzaj0o-aY4uQUR9cSiiIHeZWMUav98Wyu5uCsopLnH8WXK7_OlFpr68LsKGdGJYaFtmj_xIPDvgxwn7tV3JFa_mvTJXHeOH9Eh0rdkHhZk0BPDZvIl7LrAV0dPd5JRGdSaRb-rhsi4vxrJb2TJEAougQC2yy-1k_torww-sRK0UCeL6AWoCVFNiEXpZoo1iJiwO0svTp6NnNScW9ngShouOp9Zxj2f3PbWivZ7l0J0ZeBhysLutdY2nS2t6TlBK"
+            ];
+            let index = 0;
+            let scale = 1;
+            let startX = 0;
+            let deltaX = 0;
+
+            const applyScale = () => {
+                img.style.transform = `scale(${scale})`;
+            };
+
+            const setImage = (i) => {
+                index = (i + screenshots.length) % screenshots.length;
+                img.src = screenshots[index];
+                scale = 1;
+                applyScale();
+            };
+
+            const open = () => {
+                viewer.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden';
+                setImage(0);
+            };
+
+            const close = () => {
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => {
+                    viewer.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 200);
+            };
+
+            const next = () => setImage(index + 1);
+            const prev = () => setImage(index - 1);
+
+            trigger.addEventListener('click', open);
+            closeBtn.addEventListener('click', close);
+            backdrop.addEventListener('click', close);
+            prevBtn?.addEventListener('click', prev);
+            nextBtn?.addEventListener('click', next);
+
+            zoomIn?.addEventListener('click', () => {
+                scale = Math.min(2.5, scale + 0.25);
+                applyScale();
+            });
+            zoomOut?.addEventListener('click', () => {
+                scale = Math.max(1, scale - 0.25);
+                applyScale();
+            });
+            zoomReset?.addEventListener('click', () => {
+                scale = 1;
+                applyScale();
+            });
+
+            const onPointerDown = (e) => {
+                startX = e.clientX || e.touches?.[0]?.clientX || 0;
+                deltaX = 0;
+            };
+            const onPointerMove = (e) => {
+                const currentX = e.clientX || e.touches?.[0]?.clientX || 0;
+                deltaX = currentX - startX;
+            };
+            const onPointerUp = () => {
+                if (Math.abs(deltaX) > 50) {
+                    if (deltaX < 0) next();
+                    else prev();
+                }
+                deltaX = 0;
+            };
+
+            stage.addEventListener('pointerdown', onPointerDown);
+            stage.addEventListener('pointermove', onPointerMove);
+            stage.addEventListener('pointerup', onPointerUp);
+            stage.addEventListener('pointerleave', onPointerUp);
+            stage.addEventListener('touchstart', onPointerDown, { passive: true });
+            stage.addEventListener('touchmove', onPointerMove, { passive: true });
+            stage.addEventListener('touchend', onPointerUp);
+
+            document.addEventListener('keydown', (e) => {
+                if (viewer.classList.contains('hidden')) return;
+                if (e.key === 'Escape') close();
+                if (e.key === 'ArrowRight') next();
+                if (e.key === 'ArrowLeft') prev();
             });
         })();
     </script>
