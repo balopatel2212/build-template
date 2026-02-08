@@ -43,8 +43,29 @@
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }        .nav-item:hover .sub-menu {
+            display: block;
         }
-        @layer components {
+        .sub-menu {
+            display: none;
+        }
+        .dropdown-trigger:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu {
+            display: none;
+        }
+        .nested-dropdown-trigger:hover .nested-dropdown-menu {
+            display: block;
+        }
+        .nested-dropdown-menu {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            .mobile-menu-hidden {
+                display: none;
+            }
+        }        @layer components {
             .btn {
                 @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900;
             }
@@ -67,24 +88,23 @@
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
-<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
 <!-- Navigation -->
 <header class="border-b border-border-light dark:border-border-dark bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <div class="flex items-center space-x-8">
+            <button id="mobile-menu-button"
+                class="lg:hidden text-slate-500 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+                onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
             <div class="flex items-center space-x-2">
                 <div class="w-8 h-8 bg-gradient-to-br from-primary to-sky-500 rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/30">
                     <span class="material-symbols-outlined text-lg">category</span>
                 </div>
                 <span class="font-extrabold text-xl tracking-tight">Template<span class="text-primary">Kart</span></span>
             </div>
-            <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                <a class="hover:text-primary transition-colors" href="#">Browse</a>
-                <a class="hover:text-primary transition-colors" href="#">Featured</a>
-                <a class="hover:text-primary transition-colors" href="#">Categories</a>
-            </nav>
         </div>
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-4">
             <button
                 class="btn-ghost icon-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
                 aria-label="Cart">
@@ -101,32 +121,178 @@
                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgTVB8J-rPuvzaFDbrSdyEyNFIyndLDeThqs6NTxIRsljbNKLG3CVUkn1rzsDaCQaYOoSKiuSinx9gpRTQAhNdm5rFm50WRqvQgEgLVMusKloPEl2znlZ9uh0M3-xA7hFu8kD10J6-zBY2AD-lJyqaCQ3AVXm4iumUHXHbHdtuHRk5BAwfJsLYPO8XfZOat_G2yH8DRNPVOpguDkQurS5uoTJ6eeuOrHK8k38F-zwF0utcibJzc_JItKES0HLgq4iRee2T-K4tNcg')"></button>
         </div>
     </div>
-    <div class="bg-white dark:bg-slate-900 border-t border-border-light dark:border-border-dark">
+    <div class="bg-white dark:bg-slate-900 border-t border-border-light dark:border-border-dark mobile-menu-hidden">
         <div class="max-w-7xl mx-auto px-4">
             <nav class="flex items-center space-x-8 h-12 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                <a class="hover:text-primary transition-colors h-full flex items-center" href="#">Web Themes</a>
-                <a class="hover:text-primary transition-colors h-full flex items-center" href="#">Code</a>
-                <a class="hover:text-primary transition-colors h-full flex items-center" href="#">Video</a>
-                <a class="hover:text-primary transition-colors h-full flex items-center" href="#">Audio</a>
-                <a class="hover:text-primary transition-colors h-full flex items-center" href="#">Graphics</a>
-                <a class="hover:text-primary transition-colors h-full flex items-center" href="#">Photos</a>
+                <div class="h-full flex items-center nav-item relative">
+                    <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">
+                        <span>Web Themes</span>
+                    </a>
+                </div>
+                <div class="h-full flex items-center nav-item relative">
+                    <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">
+                        <span>Code</span>
+                    </a>
+                </div>
+                <div class="h-full flex items-center nav-item relative">
+                    <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">
+                        <span>Video</span>
+                    </a>
+                </div>
+                <div class="h-full flex items-center nav-item relative">
+                    <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">
+                        <span>Audio</span>
+                    </a>
+                </div>
+                <div class="h-full flex items-center nav-item relative">
+                    <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">
+                        <span>Graphics</span>
+                    </a>
+                </div>
+                <div class="h-full flex items-center nav-item relative">
+                    <a class="hover:text-primary transition-colors h-full flex items-center space-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">
+                        <span>Photos</span>
+                    </a>
+                </div>
             </nav>
         </div>
     </div>
-    <div class="bg-slate-50/80 dark:bg-slate-900/50 border-t border-border-light dark:border-border-dark">
+    <div class="bg-slate-50/80 dark:bg-slate-900/50 border-t border-border-light dark:border-border-dark mobile-menu-hidden">
         <div class="max-w-7xl mx-auto px-4 overflow-x-auto lg:overflow-visible no-scrollbar">
             <div class="flex items-center space-x-6 h-10 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300 whitespace-nowrap">
-                <a class="hover:text-primary border-b-2 border-primary text-primary h-full flex items-center rounded-none" href="#">WordPress</a>
-                <a class="hover:text-primary h-full flex items-center" href="#">Elementor</a>
-                <a class="hover:text-primary h-full flex items-center" href="#">Shopify</a>
-                <a class="hover:text-primary h-full flex items-center" href="#">HTML</a>
-                <a class="hover:text-primary h-full flex items-center" href="#">Marketing</a>
-                <a class="hover:text-primary h-full flex items-center" href="#">UI Templates</a>
-                <a class="hover:text-primary h-full flex items-center" href="#">Plugins</a>
+                <a class="hover:text-primary border-b-2 border-primary text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded-none"
+                    href="#">WordPress</a>
+                <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                    href="#">Elementor</a>
+                <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                    href="#">Shopify</a>
+                <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                    href="#">HTML</a>
+                <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                    href="#">Marketing</a>
+                <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                    href="#">UI Templates</a>
+                <a class="hover:text-primary h-full flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                    href="#">Plugins</a>
+                <div class="h-full flex items-center relative dropdown-trigger">
+                    <a class="hover:text-primary h-full flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 rounded"
+                        href="#">More</a>
+                    <div
+                        class="dropdown-menu absolute top-full left-0 w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl rounded-b-lg py-2 z-50">
+                        <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                            href="#">Email Templates</a>
+                        <div class="relative nested-dropdown-trigger">
+                            <a class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                href="#">
+                                <span>Fonts</span>
+                                <span class="material-symbols-outlined text-sm">chevron_right</span>
+                            </a>
+                            <div
+                                class="nested-dropdown-menu absolute top-0 left-full w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl rounded-lg py-2 z-[60]">
+                                <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                    href="#">Serif</a>
+                                <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                    href="#">Sans Serif</a>
+                                <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                    href="#">Display</a>
+                                <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                                    href="#">Monospace</a>
+                            </div>
+                        </div>
+                        <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                            href="#">3D Assets</a>
+                        <a class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                            href="#">Mobile Apps</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </header>
+<div id="mobile-menu-overlay" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true">
+    <!-- Backdrop -->
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-300 opacity-0"
+        id="mobile-menu-backdrop" onclick="toggleMobileMenu()"></div>
+
+    <!-- Menu Panel -->
+    <div class="fixed inset-y-0 right-0 z-[70] w-full max-w-xs sm:max-w-sm overflow-y-auto bg-white dark:bg-slate-900 shadow-2xl transition-transform duration-300 transform translate-x-full border-l border-border-light dark:border-border-dark"
+        id="mobile-menu-panel">
+        <div
+            class="flex items-center justify-between px-6 py-5 border-b border-border-light dark:border-border-dark sticky top-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-10">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-primary to-sky-500 rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-lg">category</span>
+                </div>
+                <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">Template<span
+                        class="text-primary">Kart</span></span>
+            </div>
+            <button type="button"
+                class="text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+                onclick="toggleMobileMenu()">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+
+        <div class="px-4 py-6 space-y-8">
+            <!-- Main Navigation -->
+            <div class="space-y-2">
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Menu</h3>
+                <nav class="flex flex-col space-y-1">
+                    <!-- Web Themes -->
+                    <button onclick="toggleSubMenu('web-themes-submenu', this)"
+                        class="w-full flex items-center justify-between py-2 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary font-medium text-lg transition-colors group">
+                        <span>Web Themes</span>
+                        <span
+                            class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl transition-transform duration-200">expand_more</span>
+                    </button>
+                    <div id="web-themes-submenu" class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
+                        <a href="#" class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Code</a>
+                        <a href="#" class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Video</a>
+                        <a href="#" class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Audio</a>
+                        <a href="#" class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Graphics</a>
+                        <a href="#" class="block py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary text-base">Photos</a>
+                        <!-- More (Nested) -->
+                        <div class="relative">
+                            <button onclick="toggleSubMenu('more-submenu', this)"
+                                class="w-full flex items-center justify-between py-2 text-slate-600 dark:text-slate-300 hover:text-primary text-base transition-colors group">
+                                <span>More</span>
+                                <span
+                                    class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl transition-transform duration-200">expand_more</span>
+                            </button>
+                            <div id="more-submenu" class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
+                                <a href="#" class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm">Email Templates</a>
+                                <!-- Fonts (Deeply Nested) -->
+                                <div class="relative">
+                                    <button onclick="toggleSubMenu('fonts-submenu', this)"
+                                        class="w-full flex items-center justify-between py-2 text-slate-500 dark:text-slate-400 hover:text-primary text-sm transition-colors group">
+                                        <span>Fonts</span>
+                                        <span
+                                            class="material-symbols-outlined text-slate-400 group-hover:text-primary text-lg transition-transform duration-200">expand_more</span>
+                                    </button>
+                                    <div id="fonts-submenu" class="hidden pl-4 pr-2 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 ml-1.5 mt-1">
+                                        <a href="#" class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm">Serif</a>
+                                        <a href="#" class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm">Sans Serif</a>
+                                        <a href="#" class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm">Display</a>
+                                        <a href="#" class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm">Monospace</a>
+                                    </div>
+                                </div>
+                                <a href="#" class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm">3D Assets</a>
+                                <a href="#" class="block py-2.5 text-slate-500 dark:text-slate-300 hover:text-primary text-sm">Mobile Apps</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
 <main class="flex-1 px-4 lg:px-40 py-8">
 <!-- Profile Header -->
 <div class="bg-white dark:bg-slate-900 rounded-xl p-6 lg:p-8 border border-border-light dark:border-border-dark flex flex-col md:flex-row items-center gap-6 mb-8">
@@ -134,7 +300,7 @@
 <div class="flex flex-col text-center md:text-left flex-1">
 <div class="flex flex-col md:flex-row md:items-center gap-2 mb-2">
 <h1 class="text-3xl font-bold tracking-tight">Alex Harrison</h1>
-<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full w-fit mx-auto md:mx-0">PRO BUYER</span>
+<span class="hidden px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full w-fit mx-auto md:mx-0">PRO BUYER</span>
 </div>
 <p class="text-slate-500 dark:text-slate-400 flex items-center justify-center md:justify-start gap-1">
 <span class="material-symbols-outlined text-sm">calendar_today</span>
@@ -143,24 +309,21 @@
 <p class="text-slate-500 dark:text-slate-400 font-medium">Software Developer &amp; UI Enthusiast</p>
 </div>
 <div class="flex gap-3">
-<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-bold text-sm transition-all shadow-lg shadow-primary/20">Edit Profile</button>
+<button class="hidden bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-bold text-sm transition-all shadow-lg shadow-primary/20">Edit Profile</button>
 </div>
 </div>
 <!-- Tab Interface -->
 <div class="border-b border-border-light dark:border-border-dark mb-8 overflow-x-auto">
 <nav class="flex gap-8 min-w-max">
-<a class="flex items-center gap-2 py-4 border-b-2 border-primary text-primary font-bold text-sm" href="#wishlist">
+<button onclick="switchTab('wishlist')" class="tab-btn flex items-center gap-2 py-4 border-b-2 border-primary text-primary font-bold text-sm active-tab" data-tab="wishlist">
 <span class="material-symbols-outlined text-lg">favorite</span> Wishlist
-                </a>
-<a class="flex items-center gap-2 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-primary font-bold text-sm transition-colors" href="#cart">
-<span class="material-symbols-outlined text-lg">shopping_cart</span> Shopping Cart
-                </a>
-<a class="flex items-center gap-2 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-primary font-bold text-sm transition-colors" href="#orders">
+                </button>
+<button onclick="switchTab('orders')" class="tab-btn flex items-center gap-2 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-primary font-bold text-sm transition-colors" data-tab="orders">
 <span class="material-symbols-outlined text-lg">receipt_long</span> Order History
-                </a>
-<a class="flex items-center gap-2 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-primary font-bold text-sm transition-colors" href="#settings">
+                </button>
+<button onclick="switchTab('settings')" class="tab-btn flex items-center gap-2 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-primary font-bold text-sm transition-colors" data-tab="settings">
 <span class="material-symbols-outlined text-lg">settings</span> Account Settings
-                </a>
+                </button>
 </nav>
 </div>
 <!-- Content Area: Wishlist -->
@@ -226,75 +389,9 @@
 </div>
 </div>
 </section>
-<!-- Divider -->
-<div class="my-16 border-t border-border-light dark:border-border-dark"></div>
-<!-- Shopping Cart Tab Visualization -->
-<section class="mb-16" id="cart-section">
-<h2 class="text-xl font-bold mb-6">Shopping Cart</h2>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-<div class="lg:col-span-2 space-y-4">
-<!-- Cart Item -->
-<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-4 flex gap-4">
-<div class="size-20 rounded-lg bg-center bg-cover" data-alt="Portfolio website template thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuACyv6U2qYc4oGhxwOwWlTXrHlseRinZaZlrAZSG_exgrxTZz8-_FRmf2bMi0jlaUs-AnrP81sFX-YvzUTQQH3k69LAAwyEAjrFH21t80yxfhXcTbkbeu9FY7OlrbNk_VshFzFRm4gI_-H8Zi3JMNHIsKFdazQPAmGiKNcTEjD2mgeR3O9qBUuXM_hQyo1v3V9D9jNqpJAygJJaR7cpommsXJ2ldC6iWV1wDaD4jabuZQ9SJDugoyPKccRNu2-f5mfKrj3SqQHP7fU')"></div>
-<div class="flex-1">
-<h4 class="font-bold">Portfolio React Template</h4>
-<p class="text-xs text-slate-500 dark:text-slate-400">Commercial License</p>
-<div class="mt-2 flex items-center justify-between">
-<div class="flex items-center gap-3">
-<button class="size-6 rounded border border-border-light flex items-center justify-center">-</button>
-<span class="text-sm font-bold">1</span>
-<button class="size-6 rounded border border-border-light flex items-center justify-center">+</button>
-</div>
-<span class="font-bold text-primary">$29.00</span>
-</div>
-</div>
-<button class="text-gray-400 hover:text-red-500 self-start">
-<span class="material-symbols-outlined">close</span>
-</button>
-</div>
-<!-- Cart Item 2 -->
-<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-4 flex gap-4">
-<div class="size-20 rounded-lg bg-center bg-cover" data-alt="Social media app template thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2WMWL6iC324cbxC4ZJTCG6Qdc2XmqxQCc7U04Tx4JbB8ZqctbU295DlsqUnySzf4MpqxrWNc4bsKKtLyyf_DvEefZ_J1-bKaUkkxdJ7wsvu5VKh4o4gagGNf4cxQOp7yKWKwQTBk2rtmHs-ph6RcXg06S49NsgIcWWW-_YLhuv8XgzQ3WJb5CHF9qVWmio2xlSRxQtrScXQmUqgWyzrMxcNJr7znK9tJbgrQmj3afA7X3GMGVGUkrHoILarZfJSgHM4DxW1uyTZw')"></div>
-<div class="flex-1">
-<h4 class="font-bold">Social Connect UI Kit</h4>
-<p class="text-xs text-slate-500 dark:text-slate-400">Single Site License</p>
-<div class="mt-2 flex items-center justify-between">
-<div class="flex items-center gap-3">
-<button class="size-6 rounded border border-border-light flex items-center justify-center">-</button>
-<span class="text-sm font-bold">1</span>
-<button class="size-6 rounded border border-border-light flex items-center justify-center">+</button>
-</div>
-<span class="font-bold text-primary">$15.00</span>
-</div>
-</div>
-<button class="text-gray-400 hover:text-red-500 self-start">
-<span class="material-symbols-outlined">close</span>
-</button>
-</div>
-</div>
-<!-- Summary -->
-<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 h-fit">
-<h3 class="font-bold text-lg mb-4">Summary</h3>
-<div class="space-y-3 text-sm mb-6">
-<div class="flex justify-between">
-<span class="text-slate-500 dark:text-slate-400">Subtotal</span>
-<span class="font-bold">$44.00</span>
-</div>
-<div class="flex justify-between">
-<span class="text-slate-500 dark:text-slate-400">VAT (20%)</span>
-<span class="font-bold">$8.80</span>
-</div>
-<div class="pt-3 border-t border-border-light dark:border-border-dark flex justify-between">
-<span class="font-bold text-lg">Total</span>
-<span class="font-bold text-lg text-primary">$52.80</span>
-</div>
-</div>
-<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-lg transition-all shadow-lg shadow-primary/20">Checkout Now</button>
-</div>
-</div>
-</section>
+
 <!-- Order History Section -->
-<section class="mb-16" id="orders-section">
+<section class="mb-16 hidden" id="orders-section">
 <h2 class="text-xl font-bold mb-6">Order History</h2>
 <div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl overflow-hidden">
 <table class="w-full text-left text-sm">
@@ -352,41 +449,108 @@
 </div>
 </section>
 <!-- Account Settings Section -->
-<section id="settings-section">
+<section class="hidden" id="settings-section">
 <h2 class="text-xl font-bold mb-6">Account Settings</h2>
 <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
 <!-- Sidebar -->
 <div class="md:col-span-1 space-y-1">
-<button class="w-full text-left px-4 py-2 bg-primary/10 text-primary font-bold rounded-lg transition-colors">Personal Info</button>
-<button class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">Security</button>
-<button class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">Notifications</button>
-<button class="w-full text-left px-4 py-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors">Delete Account</button>
+<button onclick="switchSettingsTab('personal')" class="settings-btn w-full text-left px-4 py-2 bg-primary/10 text-primary font-bold rounded-lg transition-colors active-settings-btn" data-settings="personal">Personal Info</button>
+<button onclick="switchSettingsTab('security')" class="settings-btn w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" data-settings="security">Security</button>
+<button onclick="switchSettingsTab('notifications')" class="settings-btn w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" data-settings="notifications">Notifications</button>
+<button onclick="openDeleteModal()" class="w-full text-left px-4 py-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-lg transition-colors">Delete Account</button>
 </div>
 <!-- Main Form -->
 <div class="md:col-span-3 space-y-8">
-<!-- Profile Info -->
-<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 lg:p-8">
+<!-- Personal Info Content -->
+<div id="personal-content" class="settings-content bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 lg:p-8">
 <h3 class="font-bold text-lg mb-6">Profile Information</h3>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div class="space-y-2">
 <label class="text-sm font-semibold text-slate-500 dark:text-slate-400">Full Name</label>
-<input class="w-full rounded-lg border-border-light dark:border-border-dark dark:bg-slate-900 focus:border-primary focus:ring-primary" type="text" value="Alex Harrison"/>
+<input class="w-full rounded-lg border border-border-light dark:border-border-dark dark:bg-slate-800 px-4 py-2 focus:border-primary focus:ring-2 focus:ring-primary/20" type="text" value="Alex Harrison"/>
 </div>
 <div class="space-y-2">
 <label class="text-sm font-semibold text-slate-500 dark:text-slate-400">Email Address</label>
-<input class="w-full rounded-lg border-border-light dark:border-border-dark dark:bg-slate-900 focus:border-primary focus:ring-primary" type="email" value="alex.h@example.com"/>
+<input class="w-full rounded-lg border border-border-light dark:border-border-dark dark:bg-slate-800 px-4 py-2 focus:border-primary focus:ring-2 focus:ring-primary/20" type="email" value="alex.h@example.com"/>
 </div>
 <div class="space-y-2 md:col-span-2">
 <label class="text-sm font-semibold text-slate-500 dark:text-slate-400">Professional Bio</label>
-<textarea class="w-full rounded-lg border-border-light dark:border-border-dark dark:bg-slate-900 focus:border-primary focus:ring-primary" rows="3">Software Developer passionate about clean code and modern UI/UX design. Building tools for the future.</textarea>
+<textarea class="w-full rounded-lg border border-border-light dark:border-border-dark dark:bg-slate-800 px-4 py-2 focus:border-primary focus:ring-2 focus:ring-primary/20" rows="3">Software Developer passionate about clean code and modern UI/UX design. Building tools for the future.</textarea>
 </div>
 </div>
 <div class="mt-8 flex justify-end">
-<button class="bg-primary hover:bg-primary/90 text-white px-8 py-2.5 rounded-lg font-bold transition-all shadow-md">Save Profile</button>
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-2.5 rounded-lg font-bold transition-all shadow-lg shadow-primary/30">Save Profile</button>
 </div>
 </div>
-<!-- Notification Toggles -->
-<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 lg:p-8">
+
+<!-- Security Content -->
+<div id="security-content" class="settings-content hidden space-y-6">
+    <!-- Change Password Card -->
+    <div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 lg:p-8">
+        <h3 class="font-bold text-lg mb-4">Change Password</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-500 dark:text-slate-400">Current Password</label>
+                <input class="w-full rounded-lg border border-border-light dark:border-border-dark dark:bg-slate-800 px-4 py-2 focus:border-primary focus:ring-2 focus:ring-primary/20" type="password" placeholder="Enter your current password"/>
+            </div>
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-500 dark:text-slate-400">New Password</label>
+                <input class="w-full rounded-lg border border-border-light dark:border-border-dark dark:bg-slate-800 px-4 py-2 focus:border-primary focus:ring-2 focus:ring-primary/20" type="password" placeholder="Enter a new password"/>
+            </div>
+            <div class="space-y-2 md:col-span-2">
+                <label class="text-sm font-semibold text-slate-500 dark:text-slate-400">Confirm Password</label>
+                <input class="w-full rounded-lg border border-border-light dark:border-border-dark dark:bg-slate-800 px-4 py-2 focus:border-primary focus:ring-2 focus:ring-primary/20" type="password" placeholder="Confirm your new password"/>
+            </div>
+        </div>
+        <div class="flex justify-end">
+            <button class="bg-primary hover:bg-primary/90 text-white px-8 py-2.5 rounded-lg font-bold transition-all shadow-lg shadow-primary/30">Update Password</button>
+        </div>
+    </div>
+
+    <!-- Two-Factor Authentication Card -->
+    <div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 lg:p-8">
+        <div class="flex items-start justify-between mb-4">
+            <div>
+                <h3 class="font-bold text-lg">Two-Factor Authentication</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Add an extra layer of security to your account</p>
+            </div>
+            <span class="px-3 py-1 bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 text-xs font-bold rounded">Not Enabled</span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Two-factor authentication (2FA) adds an extra layer of security by requiring a second verification method when logging in.</p>
+        <button class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-bold transition-all shadow-lg shadow-primary/30">Enable 2FA</button>
+    </div>
+
+    <!-- Active Sessions Card -->
+    <div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 lg:p-8">
+        <h3 class="font-bold text-lg mb-4">Active Sessions</h3>
+        <div class="space-y-4">
+            <div class="flex items-center justify-between pb-4 border-b border-border-light dark:border-border-dark">
+                <div>
+                    <p class="font-semibold">Chrome on Windows</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Last active: Today at 10:45 AM</p>
+                </div>
+                <button class="text-primary hover:text-primary/80 font-semibold text-sm">Sign Out</button>
+            </div>
+            <div class="flex items-center justify-between pb-4 border-b border-border-light dark:border-border-dark">
+                <div>
+                    <p class="font-semibold">Safari on iPhone</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Last active: Yesterday at 3:20 PM</p>
+                </div>
+                <button class="text-primary hover:text-primary/80 font-semibold text-sm">Sign Out</button>
+            </div>
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="font-semibold">Firefox on Mac</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Last active: 2 days ago</p>
+                </div>
+                <button class="text-primary hover:text-primary/80 font-semibold text-sm">Sign Out</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Content -->
+<div id="notifications-content" class="settings-content hidden bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-6 lg:p-8">
 <h3 class="font-bold text-lg mb-6">Notification Preferences</h3>
 <div class="space-y-6">
 <div class="flex items-center justify-between">
@@ -413,7 +577,56 @@
 <p class="text-xs text-slate-500 dark:text-slate-400">Receive monthly newsletters and exclusive discount coupons.</p>
 </div>
 <div class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-300 dark:bg-gray-600">
-<span class="inline-block h-4 w-4 translate-x-1 transform rounded-full bg-white transition"></span>
+    <span class="inline-block h-4 w-4 translate-x-1 transform rounded-full bg-white transition"></span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-bold">Order Updates</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Notifications about your orders and purchases.</p>
+</div>
+<div class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary">
+<span class="inline-block h-4 w-4 translate-x-6 transform rounded-full bg-white transition"></span>
+</div>
+</div>
+
+<!-- Delete Account Modal -->
+<div id="delete-modal" class="hidden fixed inset-0 bg-black/50 dark:bg-black/70 z-[100] flex items-center justify-center p-4 backdrop-blur-sm">
+<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-2xl border border-border-light dark:border-border-dark">
+<!-- Modal Header -->
+<div class="bg-gradient-to-r from-red-500 to-red-600 px-6 py-5 rounded-t-2xl flex items-center gap-3">
+<span class="material-symbols-outlined text-white text-2xl">warning</span>
+<h3 class="text-xl font-bold text-white">Delete Account</h3>
+</div>
+
+<!-- Modal Body -->
+<div class="p-6 space-y-4">
+<p class="text-slate-700 dark:text-slate-200">Are you sure you want to delete your account? This action cannot be undone.</p>
+<div class="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg p-4 text-sm text-red-700 dark:text-red-400 space-y-2">
+<p class="font-semibold">This will:</p>
+<ul class="list-disc list-inside space-y-1">
+<li>Permanently delete your profile</li>
+<li>Remove all your orders and wishlist</li>
+<li>Cancel any active subscriptions</li>
+</ul>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-600 dark:text-slate-400">Type your email to confirm:</label>
+<input id="delete-email-input" class="w-full rounded-lg border border-border-light dark:border-border-dark dark:bg-slate-800 px-4 py-2 focus:border-primary focus:ring-2 focus:ring-primary/20" type="email" placeholder="alex.h@example.com"/>
+</div>
+</div>
+
+<!-- Modal Footer -->
+<div class="border-t border-border-light dark:border-border-dark px-6 py-4 flex gap-3 justify-end rounded-b-2xl bg-slate-50 dark:bg-slate-800/50">
+<button onclick="closeDeleteModal()" class="px-6 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+Cancel
+</button>
+<button onclick="confirmDelete()" class="px-6 py-2 rounded-lg font-bold text-white bg-red-500 hover:bg-red-600 transition-colors shadow-lg shadow-red-500/30">
+Delete My Account
+</button>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -478,7 +691,138 @@
         </div>
     </div>
 </footer>
+<div class="fixed bottom-8 right-8 z-50">
+    <button
+        class="w-12 h-12 bg-white dark:bg-slate-800 rounded-full shadow-2xl border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:scale-110 transition-transform"
+        onclick="document.documentElement.classList.toggle('dark')">
+        <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+        <span class="material-symbols-outlined hidden dark:block text-yellow-400">light_mode</span>
+    </button>
 </div>
+<script>
+    function toggleMobileMenu() {
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const backdrop = document.getElementById('mobile-menu-backdrop');
+        const panel = document.getElementById('mobile-menu-panel');
+        const menuButton = document.getElementById('mobile-menu-button');
+
+        if (overlay.classList.contains('hidden')) {
+            // Open
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('translate-x-full');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+            menuButton?.setAttribute('aria-expanded', 'true');
+        } else {
+            // Close
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+            menuButton?.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function toggleSubMenu(id, trigger) {
+        const submenu = document.getElementById(id);
+        const icon = trigger.querySelector('.material-symbols-outlined');
+
+        if (submenu.classList.contains('hidden')) {
+            submenu.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+        } else {
+            submenu.classList.add('hidden');
+            icon.classList.remove('rotate-180');
+        }
+    }
+
+    function switchTab(tabName) {
+        // Hide all sections
+        document.getElementById('wishlist-section').classList.add('hidden');
+        document.getElementById('orders-section').classList.add('hidden');
+        document.getElementById('settings-section').classList.add('hidden');
+
+        // Remove active styling from all tabs
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => {
+            tab.classList.remove('border-primary', 'text-primary');
+            tab.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        });
+
+        // Show selected section
+        document.getElementById(tabName + '-section').classList.remove('hidden');
+
+        // Set active styling for clicked tab
+        const activeTab = document.querySelector(`[data-tab="${tabName}"]`);
+        activeTab.classList.add('border-primary', 'text-primary');
+        activeTab.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+    }
+
+    function switchSettingsTab(tabName) {
+            // Hide all settings content
+            const contents = document.querySelectorAll('.settings-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Remove active styling from all buttons
+            const buttons = document.querySelectorAll('.settings-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-primary/10', 'text-primary', 'font-bold');
+                btn.classList.add('hover:bg-slate-100', 'dark:hover:bg-slate-800');
+            });
+
+            // Show selected content
+            const content = document.getElementById(tabName + '-content');
+            if (content) {
+                content.classList.remove('hidden');
+            }
+
+            // Set active styling for clicked button
+            const activeBtn = document.querySelector(`[data-settings="${tabName}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-primary/10', 'text-primary', 'font-bold');
+                activeBtn.classList.remove('hover:bg-slate-100', 'dark:hover:bg-slate-800');
+            }
+        }
+
+        function openDeleteModal() {
+            document.getElementById('delete-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').classList.add('hidden');
+            document.getElementById('delete-email-input').value = '';
+            document.body.style.overflow = '';
+        }
+
+        function confirmDelete() {
+            const emailInput = document.getElementById('delete-email-input');
+            if (!emailInput.value || emailInput.value !== 'alex.h@example.com') {
+                alert('Please type the correct email address to confirm deletion');
+                return;
+            }
+            alert('Account deletion confirmed! Your account and all data will be permanently deleted.');
+            closeDeleteModal();
+        }
+
+        // Close modal when clicking outside of it
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('delete-modal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        closeDeleteModal();
+                    }
+                });
+            }
+        });
+</script>
 </body></html>
 
 
