@@ -393,7 +393,9 @@
 <!-- Order History Section -->
 <section class="mb-16 hidden" id="orders-section">
 <h2 class="text-xl font-bold mb-6">Order History</h2>
-<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl overflow-hidden">
+
+<!-- Desktop Table View -->
+<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl overflow-hidden hidden md:block">
 <table class="w-full text-left text-sm">
 <thead class="bg-background-light dark:bg-slate-900/60 border-b border-border-light dark:border-border-dark">
 <tr>
@@ -415,7 +417,7 @@
 <td class="px-6 py-4 text-right">
 <button class="text-primary font-bold hover:underline inline-flex items-center gap-1">
 <span class="material-symbols-outlined text-sm">download</span> Invoice
-                                </button>
+</button>
 </td>
 </tr>
 <tr>
@@ -428,7 +430,7 @@
 <td class="px-6 py-4 text-right">
 <button class="text-primary font-bold hover:underline inline-flex items-center gap-1">
 <span class="material-symbols-outlined text-sm">download</span> Invoice
-                                </button>
+</button>
 </td>
 </tr>
 <tr>
@@ -441,11 +443,92 @@
 <td class="px-6 py-4 text-right">
 <button class="text-primary font-bold hover:underline inline-flex items-center gap-1">
 <span class="material-symbols-outlined text-sm">download</span> Invoice
-                                </button>
+</button>
 </td>
 </tr>
 </tbody>
 </table>
+</div>
+
+<!-- Mobile Card View -->
+<div class="space-y-4 md:hidden">
+<!-- Order Card 1 -->
+<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-4">
+<div class="flex items-start justify-between mb-4">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Order ID</p>
+<p class="font-bold text-lg">#TK-92831</p>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold rounded">Completed</span>
+</div>
+<div class="grid grid-cols-2 gap-4 w-full mt-4">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Date</p>
+<p class="font-semibold">Oct 12, 2023</p>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Total</p>
+<p class="font-bold text-lg">$129.00</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-border-light dark:border-border-dark">
+<button class="w-full text-primary font-bold hover:underline inline-flex items-center justify-center gap-2 py-2">
+<span class="material-symbols-outlined text-sm">download</span> Download Invoice
+</button>
+</div>
+</div>
+
+<!-- Order Card 2 -->
+<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-4">
+<div class="flex items-start justify-between mb-4">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Order ID</p>
+<p class="font-bold text-lg">#TK-88120</p>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold rounded">Completed</span>
+</div>
+<div class="grid grid-cols-2 gap-4 w-full mt-4">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Date</p>
+<p class="font-semibold">Aug 05, 2023</p>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Total</p>
+<p class="font-bold text-lg">$45.00</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-border-light dark:border-border-dark">
+<button class="w-full text-primary font-bold hover:underline inline-flex items-center justify-center gap-2 py-2">
+<span class="material-symbols-outlined text-sm">download</span> Download Invoice
+</button>
+</div>
+</div>
+
+<!-- Order Card 3 -->
+<div class="bg-white dark:bg-slate-900 border border-border-light dark:border-border-dark rounded-xl p-4">
+<div class="flex items-start justify-between mb-4">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Order ID</p>
+<p class="font-bold text-lg">#TK-77291</p>
+</div>
+<span class="px-2 py-1 bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 text-xs font-bold rounded">Refunded</span>
+</div>
+<div class="grid grid-cols-2 gap-4 w-full mt-4">
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Date</p>
+<p class="font-semibold">May 19, 2023</p>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Total</p>
+<p class="font-bold text-lg">$59.00</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-border-light dark:border-border-dark">
+<button class="w-full text-primary font-bold hover:underline inline-flex items-center justify-center gap-2 py-2">
+<span class="material-symbols-outlined text-sm">download</span> Download Invoice
+</button>
+</div>
+</div>
 </div>
 </section>
 <!-- Account Settings Section -->
